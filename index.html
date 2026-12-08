@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ongkosir.com — Concept on Left, Full-Marks Math Copy on Right</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    :root {
+      --brand-bg-start: #041562;
+      --brand-bg-end: #010726;
+      --brand-surface: rgba(255, 255, 255, 0.06);
+      --brand-border: rgba(147, 197, 253, 0.25);
+      --brand-accent: #38bdf8;
+      --brand-pill-bg: #0f172a;
+    }
+
+    body[data-theme="black"] {
+      --brand-bg-start: #14161d;
+      --brand-bg-end: #050608;
+      --brand-surface: rgba(255, 255, 255, 0.05);
+      --brand-border: rgba(255, 255, 255, 0.18);
+      --brand-accent: #60a5fa;
+      --brand-pill-bg: #181a20;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      scroll-behavior: smooth;
+    }
+
+    .brand-gradient {
+      background: radial-gradient(circle at 25% 20%, var(--brand-bg-start) 0%, var(--brand-bg-end) 85%);
+      transition: background 0.35s ease;
+    }
+
+    .math-font {
+      font-family: 'STIX Two Text', 'Times New Roman', serif;
+    }
+
+    /* Clean fraction styling */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      line-height: 1.15;
+    }
+    .frac > span:first-child {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 5px 2px 5px;
+    }
+    .frac > span:last-child {
+      padding: 2px 5px 0 5px;
+    }
+
+    .sqrt-wrap {
+      display: inline-flex;
+      align-items: center;
+      vertical-align: middle;
+    }
+    .sqrt-radicand {
+      border-top: 1.5px solid currentColor;
+      padding-top: 2px;
+      padding-left: 3px;
+      padding-right: 4px;
+    }
+
+    .cancel-red {
+      position: relative;
+      display: inline-block;
+    }
+    .cancel-red::after {
+      content: "";
+      position: absolute;
+      left: -3px;
+      right: -3px;
+      top: 50%;
+      height: 2px;
+      background: #ef4444;
+      transform: rotate(-12deg);
+    }
+
+    .term-a { color: #fb923c; }
+    .term-b { color: #38bdf8; }
+
+    /* Blinking cursor dot on the white copy */
+    .copy-cursor {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background: #0f172a;
+      margin-left: 4px;
+      vertical-align: middle;
+      animation: blinkDot 0.9s infinite;
+    }
+
+    @keyframes blinkDot {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0.15; }
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .step-animate {
+      animation: fadeSlideUp 0.28s ease-out;
+    }
+  </style>
+</head>
+<body data-theme="blue" class="antialiased selection:bg-sky-200 selection:text-slate-900">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
+      <a href="#top" class="flex items-center gap-2.5">
+        <div id="brandBadge" class="brand-gradient flex h-9 w-9 items-center justify-center rounded-xl text-white font-bold text-lg shadow-sm">
+          অ
+        </div>
+        <div>
+          <span class="text-lg font-extrabold tracking-tight text-slate-900">ongkosir<span class="text-sky-600">.com</span></span>
+          <span class="hidden sm:inline-block ml-2 rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600">BD → World</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <a href="#demo" class="hover:text-slate-900 transition">Live Demo</a>
+        <a href="#generations" class="hover:text-slate-900 transition">3 Generations</a>
+        <a href="#roadmap" class="hover:text-slate-900 transition">Roadmap</a>
+        <a href="#bkash-payment" class="hover:text-slate-900 transition">bKash Payment</a>
+      </nav>
+
+      <!-- Brand Color Switcher (Video Blue vs Black) -->
+      <div class="flex items-center gap-2">
+        <span class="hidden sm:inline text-xs font-medium text-slate-500">Brand Theme:</span>
+        <div class="inline-flex rounded-lg border border-slate-200 bg-slate-100 p-0.5 text-xs font-semibold">
+          <button type="button" id="btnThemeBlue" class="rounded-md bg-[#041562] px-2.5 py-1 text-white shadow-sm transition">
+            Video Blue
+          </button>
+          <button type="button" id="btnThemeBlack" class="rounded-md px-2.5 py-1 text-slate-600 hover:text-slate-900 transition">
+            Brand Black
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="brand-gradient text-white">
+    <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-xs font-semibold tracking-wide text-sky-200">
+          <span>Bangla &amp; English Version Lectures • Math First, Scaling Worldwide</span>
+        </div>
+        <h1 class="mt-5 text-3xl font-extrabold tracking-tight sm:text-5xl sm:leading-[1.12]">
+          Understand the Concept on the Left.<br />
+          <span class="text-sky-300">Write for Full Marks on the Right.</span>
+        </h1>
+        <p class="mt-5 text-base leading-relaxed text-slate-200 sm:text-lg">
+          Guidebooks skip the <em>why</em>, and private tutors for concepts plus exam writing cost too much.
+          <strong>ongkosir.com</strong> solves both in one synchronized split-screen—empowering
+          <strong>Students</strong>, <strong>Parents</strong>, and <strong>Teachers</strong> together.
+        </p>
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a href="#demo" class="rounded-xl bg-white px-5 py-3 text-sm font-bold text-slate-900 shadow-lg hover:bg-sky-50 transition">
+            Try the Split-Screen Demo
+          </a>
+          <a href="#generations" class="rounded-xl border border-white/25 bg-white/10 px-5 py-3 text-sm font-semibold text-white hover:bg-white/20 transition">
+            See How It Helps 3 Generations
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Split-Screen Demo (Matches BV.mp4 Architecture: Blue/Black Left + Lineless White Right) -->
+  <section id="demo" class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-sky-700">Interactive Method Preview</span>
+        <h2 class="mt-1 text-2xl font-extrabold text-slate-900 sm:text-3xl">
+          Left: Concept &amp; Logic &nbsp;|&nbsp; Right: Lineless White Math Copy
+        </h2>
+        <p class="mt-1 text-sm text-slate-600">
+          Step through the exact proof from your lesson. Toggle <strong>Video Blue</strong> or <strong>Brand Black</strong> in the top bar anytime.
+        </p>
+      </div>
+
+      <!-- Player & Lecture Version Controls -->
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="inline-flex rounded-lg border border-slate-200 bg-slate-100 p-0.5 text-xs font-semibold mr-1">
+          <button type="button" id="btnLangBn" class="rounded-md bg-sky-700 px-2.5 py-1.5 text-white shadow-sm transition">
+            বাংলা ভার্সন
+          </button>
+          <button type="button" id="btnLangEn" class="rounded-md px-2.5 py-1.5 text-slate-600 hover:text-slate-900 transition">
+            English Version
+          </button>
+        </div>
+        <button type="button" id="btnPrevStep" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40 transition">
+          ← Prev
+        </button>
+        <button type="button" id="btnPlayPause" class="rounded-lg bg-slate-900 px-4 py-2 text-xs font-bold text-white hover:bg-slate-800 transition">
+          ▶ Auto Play
+        </button>
+        <button type="button" id="btnNextStep" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40 transition">
+          Next →
+        </button>
+        <button type="button" id="btnResetDemo" class="rounded-lg border border-slate-200 bg-slate-100 px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-200 transition">
+          Reset
+        </button>
+      </div>
+    </div>
+
+    <!-- Step Progress Bar -->
+    <div class="mt-5 flex items-center justify-between text-xs font-semibold text-slate-500">
+      <span id="stepCounterLabel">Step 1 of 10</span>
+      <span id="voiceoverHint" class="text-slate-600 italic"></span>
+    </div>
+    <div class="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
+      <div id="stepProgressBar" class="h-full rounded-full bg-sky-600 transition-all duration-300" style="width: 10%;"></div>
+    </div>
+
+    <!-- Split-Screen Stage -->
+    <div class="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
+      <!-- LEFT PANEL: Concept & Explanation (Video Blue or Brand Black) -->
+      <div class="brand-gradient relative flex min-h-[430px] flex-col justify-between rounded-2xl p-5 text-white shadow-xl border border-white/10">
+        <!-- Problem Statement Box -->
+        <div class="rounded-xl border border-white/25 bg-white/5 px-4 py-3">
+          <div class="flex items-center justify-between text-[11px] font-medium text-sky-200/90">
+            <span id="probPromptLabel">প্রমাণ কর যে</span>
+            <span id="probConceptBadge" class="rounded bg-white/10 px-2 py-0.5 text-[10px] uppercase tracking-wider">Concept • কনসেপ্ট</span>
+          </div>
+          <div class="math-font mt-1.5 text-center text-sm sm:text-base text-white">
+            2 tan<sup>−1</sup>
+            <span class="inline-flex items-center align-middle">
+              (
+              <span class="sqrt-wrap">√<span class="sqrt-radicand"><span class="frac"><span>a − b</span><span>a + b</span></span></span></span>
+              &nbsp;tan <span class="frac"><span>θ</span><span>2</span></span>
+              )
+            </span>
+            = cos<sup>−1</sup>
+            <span class="inline-flex items-center align-middle">
+              (
+              <span class="frac"><span>b + a cos θ</span><span>a + b cos θ</span></span>
+              )
+            </span>
+          </div>
+        </div>
+
+        <!-- Center Dynamic Concept Area -->
+        <div id="leftConceptStage" class="my-6 flex flex-1 flex-col items-center justify-center text-center px-2">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Bottom Micro-Step Action Pill -->
+        <div class="flex justify-center">
+          <div id="leftActionPill" class="rounded-full border border-white/25 bg-slate-900/80 px-5 py-2 text-xs sm:text-sm font-semibold text-white shadow-md backdrop-blur">
+            Use the standard formula
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT PANEL: Pure White Math Copy WITHOUT Lines -->
+      <div class="flex min-h-[430px] flex-col rounded-2xl border border-slate-200 bg-white p-6 text-slate-900 shadow-xl">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Math Copy (Lineless Exam Sheet)</span>
+          <span class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700">Full-Marks Format</span>
+        </div>
+
+        <!-- Clean Lineless White Copy Content -->
+        <div id="rightCopyStage" class="math-font mt-4 flex-1 space-y-3 text-sm sm:text-base leading-relaxed text-slate-900 overflow-x-auto">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 Generations Section -->
+  <section id="generations" class="border-y border-slate-200 bg-white py-14 sm:py-16">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="max-w-2xl">
+        <span class="text-xs font-bold uppercase tracking-wider text-sky-700">One Brand, Three Generations</span>
+        <h2 class="mt-1 text-2xl font-extrabold text-slate-900 sm:text-3xl">
+          Built to Solve Education Gaps Together
+        </h2>
+        <p class="mt-2 text-sm text-slate-600 sm:text-base">
+          Select an audience to see how OngkoSir replaces expensive fragmented tutoring with one clear system.
+        </p>
+      </div>
+
+      <!-- Audience Tabs -->
+      <div class="mt-7 flex flex-wrap gap-2" role="tablist">
+        <button type="button" data-aud="students" class="aud-tab rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-bold text-white shadow-sm transition">
+          1. Students (Main Audience)
+        </button>
+        <button type="button" data-aud="parents" class="aud-tab rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-100 transition">
+          2. Parents (Class 1–5 &amp; Home)
+        </button>
+        <button type="button" data-aud="teachers" class="aud-tab rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-100 transition">
+          3. Teachers (Skill Building)
+        </button>
+      </div>
+
+      <!-- Dynamic Audience Panel -->
+      <div id="audienceCard" class="mt-6 grid grid-cols-1 gap-6 rounded-2xl border border-slate-200 bg-slate-50/70 p-6 md:grid-cols-3">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Expansion Roadmap -->
+  <section id="roadmap" class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16">
+    <div class="max-w-2xl">
+      <span class="text-xs font-bold uppercase tracking-wider text-sky-700">Growth Plan</span>
+      <h2 class="mt-1 text-2xl font-extrabold text-slate-900 sm:text-3xl">
+        From Math in Bangladesh to All Subjects Worldwide
+      </h2>
+    </div>
+
+    <div class="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
+      <div class="rounded-2xl border-2 border-sky-600 bg-white p-6 shadow-sm">
+        <span class="inline-block rounded-full bg-sky-100 px-3 py-1 text-xs font-bold text-sky-800">Phase 1 • Active Now</span>
+        <h3 class="mt-3 text-lg font-bold text-slate-900">Mathematics Foundation (BD)</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">
+          Complete split-screen Math library covering Class 1–5 (for parents &amp; kids), Class 6–10 (SSC), and Class 11–12 (HSC) with both <strong>Bangla &amp; English version</strong> lectures of the same problems.
+        </p>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <span class="inline-block rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-700">Phase 2 • Next</span>
+        <h3 class="mt-3 text-lg font-bold text-slate-900">All Core Subjects</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">
+          Expanding the Left (Concept) + Right (Exam Copy) framework into Physics, Chemistry, Accounting, English, and ICT—so no student needs multiple guidebooks or mentors.
+        </p>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <span class="inline-block rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-700">Phase 3 • Global</span>
+        <h3 class="mt-3 text-lg font-bold text-slate-900">Global Multi-Language Scale</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">
+          Because the visual math &amp; copy notation is already universal, localizing voiceovers brings OngkoSir's 3-generation model to students, parents, and teachers worldwide.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- bKash Merchant Payment Section -->
+  <section id="bkash-payment" class="border-t border-slate-200 bg-white py-14 sm:py-16">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:items-center">
+        <div>
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-pink-50 px-3 py-1 text-xs font-bold text-pink-700 border border-pink-200">
+            Official bKash Merchant
+          </span>
+          <h2 class="mt-3 text-2xl font-extrabold text-slate-900 sm:text-3xl">
+            Enroll with bKash Merchant Payment
+          </h2>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
+            Pay directly using the official <strong>ongkosir.com</strong> bKash Merchant account. Never share your bKash PIN or OTP with anyone.
+          </p>
+
+          <div class="mt-5 rounded-2xl border-2 border-pink-200 bg-pink-50/50 p-5">
+            <div class="text-xs font-semibold uppercase tracking-wider text-pink-700">bKash Merchant Number</div>
+            <div class="mt-1.5 flex flex-wrap items-center justify-between gap-3">
+              <span id="bkashNumberText" class="text-2xl font-extrabold tracking-wide text-slate-900">01707553755</span>
+              <button type="button" id="btnCopyBkash" class="rounded-xl bg-pink-600 px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-pink-700 transition">
+                Copy Number
+              </button>
+            </div>
+            <p id="copyBkashStatus" class="mt-2 text-xs font-semibold text-emerald-700 hidden">Copied 01707553755 to clipboard.</p>
+          </div>
+
+          <ol class="mt-5 space-y-2 text-sm text-slate-700 list-decimal list-inside">
+            <li>Open your <strong>bKash App</strong> and tap <strong>Make Payment (পেমেন্ট)</strong>.</li>
+            <li>Enter Merchant Number: <strong>01707553755</strong>.</li>
+            <li>Enter your plan amount and put your <strong>Name / Class</strong> in Reference.</li>
+            <li>Confirm with your PIN inside the official bKash app and note the <strong>TrxID</strong>.</li>
+          </ol>
+        </div>
+
+        <!-- Secure Payment Reference Submission Card -->
+        <div class="rounded-2xl border border-slate-200 bg-slate-50 p-6 shadow-sm">
+          <h3 class="text-lg font-bold text-slate-900">Submit Payment Reference</h3>
+          <p class="mt-1 text-xs text-slate-500">
+            Enter your phone number and bKash TrxID below to generate your enrollment confirmation slip.
+          </p>
+          <form id="bkashForm" class="mt-4 space-y-4" novalidate>
+            <div>
+              <label for="payerPhone" class="block text-xs font-semibold text-slate-700">Your Mobile Number (BD)</label>
+              <input id="payerPhone" type="tel" maxlength="11" placeholder="01XXXXXXXXX" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-sky-600 focus:outline-none" required />
+            </div>
+            <div>
+              <label for="payerTrxId" class="block text-xs font-semibold text-slate-700">bKash Transaction ID (TrxID)</label>
+              <input id="payerTrxId" type="text" maxlength="20" placeholder="e.g. 9A7B6C5D4E" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm uppercase text-slate-900 focus:border-sky-600 focus:outline-none" required />
+            </div>
+            <div>
+              <label for="payerAudience" class="block text-xs font-semibold text-slate-700">I am joining as</label>
+              <select id="payerAudience" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-sky-600 focus:outline-none">
+                <option value="Student">Student (Class 1–12 / SSC / HSC)</option>
+                <option value="Parent">Parent (Home Mentoring)</option>
+                <option value="Teacher">Teacher (Skill Building)</option>
+              </select>
+            </div>
+            <button type="submit" class="w-full rounded-xl bg-slate-900 px-4 py-3 text-sm font-bold text-white hover:bg-slate-800 transition">
+              Verify &amp; Generate Confirmation
+            </button>
+          </form>
+          <div id="bkashFormMessage" class="mt-4 hidden rounded-xl p-3.5 text-xs font-medium"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="brand-gradient text-white">
+    <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 py-8 sm:flex-row sm:items-center sm:px-6">
+      <div>
+        <div class="text-base font-extrabold">ongkosir.com</div>
+        <p class="text-xs text-slate-300">Concept on the Left. Full-Marks Copy on the Right. Built for Students, Parents &amp; Teachers.</p>
+      </div>
+      <div class="text-xs text-slate-300">
+        Brand Preview • Video Blue &amp; Brand Black Modes
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // --- Brand Theme Toggle (Video Blue vs Brand Black) ---
+    const btnThemeBlue = document.getElementById('btnThemeBlue');
+    const btnThemeBlack = document.getElementById('btnThemeBlack');
+
+    function setBrandTheme(theme) {
+      document.body.setAttribute('data-theme', theme);
+      if (theme === 'blue') {
+        btnThemeBlue.className = 'rounded-md bg-[#041562] px-2.5 py-1 text-white shadow-sm transition';
+        btnThemeBlack.className = 'rounded-md px-2.5 py-1 text-slate-600 hover:text-slate-900 transition';
+      } else {
+        btnThemeBlack.className = 'rounded-md bg-slate-900 px-2.5 py-1 text-white shadow-sm transition';
+        btnThemeBlue.className = 'rounded-md px-2.5 py-1 text-slate-600 hover:text-slate-900 transition';
+      }
+    }
+
+    btnThemeBlue.addEventListener('click', () => setBrandTheme('blue'));
+    btnThemeBlack.addEventListener('click', () => setBrandTheme('black'));
+
+    // --- Interactive Split-Screen Proof Steps (from BV.mp4) ---
+    const proofSteps = [
+      {
+        pill: 'Start from L.H.S. & recall standard formula',
+        voice: 'বামপক্ষ থেকে শুরু করব — আমরা জানি 2 tan⁻¹ x এর সূত্র...',
+        leftHtml: `
+          <div class="step-animate space-y-4">
+            <div class="text-xl sm:text-2xl math-font">
+              2 tan<sup>−1</sup> x = cos<sup>−1</sup>
+              <span class="inline-flex items-center align-middle">[ <span class="frac"><span>1 − x<sup>2</sup></span><span>1 + x<sup>2</sup></span></span> ]</span>
+            </div>
+            <div class="text-sm sm:text-base text-sky-200 math-font">
+              where &nbsp; x = <span class="sqrt-wrap">√<span class="sqrt-radicand"><span class="frac"><span>a − b</span><span>a + b</span></span></span></span> tan <span class="frac"><span>θ</span><span>2</span></span>
+            </div>
+          </div>
+        `,
+        copyLines: [
+          `L.H.S. = 2 tan<sup>−1</sup> ( <span class="sqrt-wrap">√<span class="sqrt-radicand"><span class="frac"><span>a − b</span><span>a + b</span></span></span></span> tan <span class="frac"><span>θ</span><span>2</span></span> )`
+        ]
+      },
+      {
+        pill: 'Square x to find x²',
+        voice: 'উভয় পাশে স্কয়ার করলে পাই x² = (a − b)/(a + b) tan²(θ/2)',
+        leftHtml: `
+          <div class="step-animate space-y-3">
+            <div class="text-base sm:text-lg text-sky-200 math-font">
+              x = <span class="sqrt-wrap">√<span class="sqrt-radicand"><span class="frac"><span>a − b</span><span>a + b</span></span></span></span> tan <span class="frac"><span>θ</span><span>2</span></span>
+            </div>
+            <div class="text-xl sm:text-2xl math-font text-white">
+              ∴ x<sup>2</sup> = <span class="frac"><span>a − b</span><span>a + b</span></span> tan<sup>2</sup> <span class="frac"><span>θ</span><span>2</span></span>
+            </div>
+          </div>
+        `,
+        copyLines: [
+          `L.H.S. = 2 tan<sup>−1</sup> ( <span class="sqrt-wrap">√<span class="sqrt-radicand"><span class="frac"><span>a − b</span><span>a + b</span></span></span></span> tan <span class="frac"><span>θ</span><span>2</span></span> )`
+        ]
+      },
+      {
+        pill: 'Put the value of x² in',
+        voice: 'এবার x² এর জায়গায় এই মানটা বসাই।',
+        leftHtml: `
+          <div class="step-animate text-lg sm:text-xl math-font">
+            cos<sup>−1</sup>
+            [ <span class="frac">
+                <span>1 − <span class="frac"><span>a − b</span><span>a + b</span></span> tan<sup>2</sup> <span class="frac"><span>θ</span><span>2</span></span></span>
+                <span>1 + <span class="frac"><span>a − b</span><span>a + b</span></span> tan<sup>2</sup> <span class="frac"><span>θ</span><span>2</span></span></span>
+              </span> ]
+          </div>
+        `,
+        copyLines: [
+          `L.H.S. = 2 tan<sup>−1</sup> ( <span class="sqrt-wrap">√<span class="sqrt-radicand"><span class="frac"><span>a − b</span><span>a + b</span></span></span></span> tan <span class="frac"><span>θ</span><span>2</span></span> )`,
+          `= cos<sup>−1</sup> [ <span class="frac"><span>1 − <span class="frac"><span>a − b</span><span>a + b</span></span> tan<sup>2</sup> <span class="frac"><span>θ</span><span>2</span></span></span><span>1 + <span class="frac"><span>a − b</span><span>a + b</span></span> tan<sup>2</sup> <span class="frac"><span>θ</span><span>2</span></span></span></span> ]`
+        ]
+      },
+      {
+        pill: 'Write 1 as (a+b)/(a+b) & take LCM',
+        voice: 'লব ও হরে (a+b) দিয়ে LCM করি।',
+        leftHtml: `
+          <div class="step-animate space-y-4">
+            <div class="text-base text-sky-200 math-font">1 = <span class="frac"><span>a + b</span><span>a + b</span></span></div>
+            <div class="text-base sm:text-lg math-font">
+              cos<sup>−1</sup>
+              [ <span class="frac">
+                  <span><span class="frac"><span>(a + b) − (a − b) tan<sup>2</sup>(θ/2)</span><span><span class="cancel-red">(a + b)</span></span></span></span>
+                  <span><span class="frac"><span>(a + b) + (a − b) tan<sup>2</sup>(θ/2)</span><span><span class="cancel-red">(a + b)</span></span></span></span>
+                </span> ]
+            </div>
+          </div>
+        `,
+        copyLines: [
+          `L.H.S. = 2 tan<sup>−1</sup> ( <span class="sqrt-wrap">√<span class="sqrt-radicand"><span class="frac"><span>a − b</span><span>a + b</span></span></span></span> tan <span class="frac"><span>θ</span><span>2</span></span> )`,
+          `= cos<sup>−1</sup> [ <span class="frac"><span>1 − <span class="frac"><span>a − b</span><span>a + b</span></span> tan<sup>2</sup> <span class="frac"><span>θ</span><span>2</span></span></span><span>1 + <span class="frac"><span>a − b</span><span>a + b</span></span> tan<sup>2</sup> <span class="frac"><span>θ</span><span>2</span></span></span></span> ]`,
+          `= cos<sup>−1</sup> [ <span class="frac"><span><span class="frac"><span>(a + b) − (a − b) tan<sup>2</sup>(θ/2)</span><span><span class="cancel-red">(a + b)</span></span></span></span><span><span class="frac"><span>(a + b) + (a − b) tan<sup>2</sup>(θ/2)</span><span><span class="cancel-red">(a + b)</span></span></span></span></span> ]`
+        ]
+      },
+      {
+        pill: 'Open the brackets, group a and b',
+        voice: 'ব্র্যাকেট খুলে a আর b আলাদা করি।',
+        leftHtml: `
+          <div class="step-animate space-y-3 math-font text-base sm:text-lg">
+            <div>
+              Top: <span class="term-a">a(1 − tan<sup>2</sup>(θ/2))</span> + <span class="term-b">b(1 + tan<sup>2</sup>(θ/2))</span>
+            </div>
+            <div>
+              Bottom: <span class="term-a">a(1 + tan<sup>2</sup>(θ/2))</span> + <span class="term-b">b(1 − tan<sup>2</sup>(θ/2))</span>
+            </div>
+          </div>
+        `,
+        copyLines: [
+          `L.H.S. = 2 tan<sup>−1</sup> ( <span class="sqrt-wrap">√<span class="sqrt-radicand"><span class="frac"><span>a − b</span><span>a + b</span></span></span></span> tan <span class="frac"><span>θ</span><span>2</span></span> )`,
+          `= cos<sup>−1</sup> [ <span class="frac"><span>1 − <span class="frac"><span>a − b</span><span>a + b</span></span> tan<sup>2</sup> <span class="frac"><span>θ</span><span>2</span></span></span><span>1 + <span class="frac"><span>a − b</span><span>a + b</span></span> tan<sup>2</sup> <span class="frac"><span>θ</span><span>2</span></span></span></span> ]`,
+          `= cos<sup>−1</sup> [ <span class="frac"><span>(a + b) − (a − b) tan<sup>2</sup>(θ/2)</span><span>(a + b) + (a − b) tan<sup>2</sup>(θ/2)</span></span> ]`,
+          `= cos<sup>−1</sup> [ <span class="frac"><span>a(1 − tan<sup>2</sup>(θ/2)) + b(1 + tan<sup>2</sup>(θ/2))</span><span>a(1 + tan<sup>2</sup>(θ/2)) + b(1 − tan<sup>2</sup>(θ/2))</span></span> ]`
+        ]
+      },
+      {
+        pill: 'Divide top and bottom by (1 + tan²(θ/2))',
+        voice: 'লব ও হরকে (1 + tan²(θ/2)) দিয়ে ভাগ করি — সমান অংশ কাটা যায়।',
+        leftHtml: `
+          <div class="step-animate math-font text-sm sm:text-base">
+            cos<sup>−1</sup> [
+            <span class="frac">
+              <span>a · <span class="frac"><span>1 − tan<sup>2</sup>(θ/2)</span><span>1 + tan<sup>2</sup>(θ/2)</span></span> + b · <span class="cancel-red"><span class="frac"><span>1 + tan<sup>2</sup>(θ/2)</span><span>1 + tan<sup>2</sup>(θ/2)</span></span></span></span>
+              <span>a · <span class="cancel-red"><span class="frac"><span>1 + tan<sup>2</sup>(θ/2)</span><span>1 + tan<sup>2</sup>(θ/2)</span></span></span> + b · <span class="frac"><span>1 − tan<sup>2</sup>(θ/2)</span><span>1 + tan<sup>2</sup>(θ/2)</span></span></span>
+            </span>
+            ]
+          </div>
+        `,
+        copyLines: [
+          `L.H.S. = 2 tan<sup>−1</sup> ( <span class="sqrt-wrap">√<span class="sqrt-radicand"><span class="frac"><span>a − b</span><span>a + b</span></span></span></span> tan <span class="frac"><span>θ</span><span>2</span></span> )`,
+          `= cos<sup>−1</sup> [ <span class="frac"><span>a(1 − tan<sup>2</sup>(θ/2)) + b(1 + tan<sup>2</sup>(θ/2))</span><span>a(1 + tan<sup>2</sup>(θ/2)) + b(1 − tan<sup>2</sup>(θ/2))</span></span> ]`,
+          `= cos<sup>−1</sup> [ <span class="frac"><span>a · <span class="frac"><span>1 − tan<sup>2</sup>(θ/2)</span><span>1 + tan<sup>2</sup>(θ/2)</span></span> + b</span><span>a + b · <span class="frac"><span>1 − tan<sup>2</sup>(θ/2)</span><span>1 + tan<sup>2</sup>(θ/2)</span></span></span></span> ]`
+        ]
+      },
+      {
+        pill: 'That fraction is cos θ',
+        voice: 'আমরা জানি cos θ = (1 − tan²(θ/2)) / (1 + tan²(θ/2))',
+        leftHtml: `
+          <div class="step-animate space-y-4">
+            <div class="inline-block rounded-xl border border-sky-300/40 bg-white/10 px-4 py-2.5 math-font text-base sm:text-lg">
+              We know &nbsp; cos θ = <span class="frac"><span>1 − tan<sup>2</sup>(θ/2)</span><span>1 + tan<sup>2</sup>(θ/2)</span></span>
+            </div>
+            <div class="math-font text-lg sm:text-xl">
+              cos<sup>−1</sup> [ <span class="frac"><span>a cos θ + b</span><span>a + b cos θ</span></span> ]
+            </div>
+          </div>
+        `,
+        copyLines: [
+          `L.H.S. = 2 tan<sup>−1</sup> ( <span class="sqrt-wrap">√<span class="sqrt-radicand"><span class="frac"><span>a − b</span><span>a + b</span></span></span></span> tan <span class="frac"><span>θ</span><span>2</span></span> )`,
+          `= cos<sup>−1</sup> [ <span class="frac"><span>a · <span class="frac"><span>1 − tan<sup>2</sup>(θ/2)</span><span>1 + tan<sup>2</sup>(θ/2)</span></span> + b</span><span>a + b · <span class="frac"><span>1 − tan<sup>2</sup>(θ/2)</span><span>1 + tan<sup>2</sup>(θ/2)</span></span></span></span> ]`,
+          `∴ cos θ = <span class="frac"><span>1 − tan<sup>2</sup>(θ/2)</span><span>1 + tan<sup>2</sup>(θ/2)</span></span>`,
+          `= cos<sup>−1</sup> [ <span class="frac"><span>a cos θ + b</span><span>a + b cos θ</span></span> ]`
+        ]
+      },
+      {
+        pill: 'Put b first → L.H.S. = R.H.S., Proved!',
+        voice: 'লবে b কে আগে লিখি — এটাই ডানপক্ষ। প্রমাণিত!',
+        leftHtml: `
+          <div class="step-animate space-y-3">
+            <div class="math-font text-xl sm:text-2xl">
+              cos<sup>−1</sup> [ <span class="frac"><span>b + a cos θ</span><span>a + b cos θ</span></span> ]
+            </div>
+            <div class="text-base font-bold text-emerald-300">L.H.S. = R.H.S.</div>
+            <div class="text-3xl font-extrabold text-white">Proved ✓</div>
+          </div>
+        `,
+        copyLines: [
+          `L.H.S. = 2 tan<sup>−1</sup> ( <span class="sqrt-wrap">√<span class="sqrt-radicand"><span class="frac"><span>a − b</span><span>a + b</span></span></span></span> tan <span class="frac"><span>θ</span><span>2</span></span> )`,
+          `= cos<sup>−1</sup> [ <span class="frac"><span>a · <span class="frac"><span>1 − tan<sup>2</sup>(θ/2)</span><span>1 + tan<sup>2</sup>(θ/2)</span></span> + b</span><span>a + b · <span class="frac"><span>1 − tan<sup>2</sup>(θ/2)</span><span>1 + tan<sup>2</sup>(θ/2)</span></span></span></span> ]`,
+          `∴ cos θ = <span class="frac"><span>1 − tan<sup>2</sup>(θ/2)</span><span>1 + tan<sup>2</sup>(θ/2)</span></span>`,
+          `= cos<sup>−1</sup> [ <span class="frac"><span>a cos θ + b</span><span>a + b cos θ</span></span> ]`,
+          `= cos<sup>−1</sup> [ <span class="frac"><span>b + a cos θ</span><span>a + b cos θ</span></span> ] = R.H.S. &nbsp; ∴ <span class="rounded-full border border-slate-900 px-2.5 py-0.5 font-semibold">Proved</span>`
+        ]
+      }
+    ];
+
+    let currentStep = 0;
+    let currentLang = 'bn';
+    let playTimer = null;
+
+    const btnLangBn = document.getElementById('btnLangBn');
+    const btnLangEn = document.getElementById('btnLangEn');
+    const probPromptLabel = document.getElementById('probPromptLabel');
+    const probConceptBadge = document.getElementById('probConceptBadge');
+
+    const pillTranslations = [
+      {
+        bn: 'বামপক্ষ থেকে শুরু করি ও আদর্শ সূত্রটি মনে করি',
+        en: 'Start from L.H.S. & recall standard formula',
+        voiceEn: 'Starting from the left-hand side — we know the standard formula for 2 tan⁻¹ x...'
+      },
+      {
+        bn: 'উভয় পাশে বর্গ করে x² বের করি',
+        en: 'Square both sides to find x²',
+        voiceEn: 'Squaring both sides gives x² = (a − b)/(a + b) tan²(θ/2).'
+      },
+      {
+        bn: 'সূত্রে x² এর মান বসাই',
+        en: 'Put the value of x² in',
+        voiceEn: 'Now substitute this value of x² into the formula.'
+      },
+      {
+        bn: '1 = (a+b)/(a+b) লিখে লব ও হরে লসাগু করি',
+        en: 'Write 1 as (a+b)/(a+b) & take LCM',
+        voiceEn: 'Write 1 as (a+b)/(a+b), take the LCM, and cancel (a+b) from top and bottom.'
+      },
+      {
+        bn: 'ব্র্যাকেট খুলে a ও b আলাদা করি',
+        en: 'Open the brackets, group a and b',
+        voiceEn: 'Open the brackets and group the a and b terms separately.'
+      },
+      {
+        bn: 'লব ও হরকে (1 + tan²(θ/2)) দিয়ে ভাগ করি',
+        en: 'Divide top and bottom by (1 + tan²(θ/2))',
+        voiceEn: 'Divide numerator and denominator by (1 + tan²(θ/2)) and cancel matching terms.'
+      },
+      {
+        bn: 'এই ভগ্নাংশটির মানই হলো cos θ',
+        en: 'That fraction is cos θ',
+        voiceEn: 'We know that (1 − tan²(θ/2)) / (1 + tan²(θ/2)) equals cos θ.'
+      },
+      {
+        bn: 'লবে b আগে লিখি → বামপক্ষ = ডানপক্ষ (প্রমাণিত!)',
+        en: 'Put b first → L.H.S. = R.H.S., Proved!',
+        voiceEn: 'Place b first in the numerator — that matches the right-hand side. Proved!'
+      }
+    ];
+
+    function setLectureLang(lang) {
+      currentLang = lang;
+      if (lang === 'bn') {
+        btnLangBn.className = 'rounded-md bg-sky-700 px-2.5 py-1.5 text-white shadow-sm transition';
+        btnLangEn.className = 'rounded-md px-2.5 py-1.5 text-slate-600 hover:text-slate-900 transition';
+        probPromptLabel.textContent = 'প্রমাণ কর যে';
+        probConceptBadge.textContent = 'Concept • বাংলা ভার্সন';
+      } else {
+        btnLangEn.className = 'rounded-md bg-sky-700 px-2.5 py-1.5 text-white shadow-sm transition';
+        btnLangBn.className = 'rounded-md px-2.5 py-1.5 text-slate-600 hover:text-slate-900 transition';
+        probPromptLabel.textContent = 'Prove that';
+        probConceptBadge.textContent = 'Concept • English Version';
+      }
+      renderStep(currentStep);
+    }
+
+    btnLangBn.addEventListener('click', () => setLectureLang('bn'));
+    btnLangEn.addEventListener('click', () => setLectureLang('en'));
+
+    const leftConceptStage = document.getElementById('leftConceptStage');
+    const leftActionPill = document.getElementById('leftActionPill');
+    const rightCopyStage = document.getElementById('rightCopyStage');
+    const stepCounterLabel = document.getElementById('stepCounterLabel');
+    const voiceoverHint = document.getElementById('voiceoverHint');
+    const stepProgressBar = document.getElementById('stepProgressBar');
+    const btnPrevStep = document.getElementById('btnPrevStep');
+    const btnNextStep = document.getElementById('btnNextStep');
+    const btnPlayPause = document.getElementById('btnPlayPause');
+    const btnResetDemo = document.getElementById('btnResetDemo');
+
+    function renderStep(index) {
+      const step = proofSteps[index];
+      leftConceptStage.innerHTML = step.leftHtml;
+      const tr = pillTranslations[index];
+      leftActionPill.textContent = currentLang === 'bn' ? tr.bn : tr.en;
+
+      rightCopyStage.innerHTML = step.copyLines.map((line, i) => {
+        const cursor = i === step.copyLines.length - 1 ? '<span class="copy-cursor"></span>' : '';
+        return `<div class="${i === step.copyLines.length - 1 ? 'step-animate' : ''}">${line}${cursor}</div>`;
+      }).join('');
+
+      stepCounterLabel.textContent = `Step ${index + 1} of ${proofSteps.length}`;
+      voiceoverHint.textContent = currentLang === 'bn' ? step.voice : tr.voiceEn;
+      stepProgressBar.style.width = `${Math.round(((index + 1) / proofSteps.length) * 100)}%`;
+
+      btnPrevStep.disabled = index === 0;
+      btnNextStep.disabled = index === proofSteps.length - 1;
+    }
+
+    function stopAutoPlay() {
+      if (playTimer) {
+        clearInterval(playTimer);
+        playTimer = null;
+      }
+      btnPlayPause.textContent = '▶ Auto Play';
+    }
+
+    btnPrevStep.addEventListener('click', () => {
+      stopAutoPlay();
+      if (currentStep > 0) {
+        currentStep--;
+        renderStep(currentStep);
+      }
+    });
+
+    btnNextStep.addEventListener('click', () => {
+      stopAutoPlay();
+      if (currentStep < proofSteps.length - 1) {
+        currentStep++;
+        renderStep(currentStep);
+      }
+    });
+
+    btnResetDemo.addEventListener('click', () => {
+      stopAutoPlay();
+      currentStep = 0;
+      renderStep(currentStep);
+    });
+
+    btnPlayPause.addEventListener('click', () => {
+      if (playTimer) {
+        stopAutoPlay();
+        return;
+      }
+      if (currentStep >= proofSteps.length - 1) {
+        currentStep = 0;
+        renderStep(currentStep);
+      }
+      btnPlayPause.textContent = '⏸ Pause';
+      playTimer = setInterval(() => {
+        if (currentStep < proofSteps.length - 1) {
+          currentStep++;
+          renderStep(currentStep);
+        } else {
+          stopAutoPlay();
+        }
+      }, 2400);
+    });
+
+    // --- 3 Generations Audience Switcher ---
+    const audienceData = {
+      students: [
+        {
+          title: 'The Problem Today',
+          body: 'Guidebooks show final steps without explaining the logic. Students pay for a concept tutor, then pay again for an exam-writing mentor.'
+        },
+        {
+          title: 'OngkoSir Solution',
+          body: 'Left screen builds deep conceptual clarity with visual highlights; right screen shows clean, full-marks copy presentation.'
+        },
+        {
+          title: 'Outcome',
+          body: 'Understand any problem independently and write board-standard answers with confidence—at a fraction of private tutoring cost.'
+        }
+      ],
+      parents: [
+        {
+          title: 'The Problem Today',
+          body: 'Before Class 5, many parents avoid home tutors due to high costs and safety/schedule concerns, yet struggle to remember modern methods.'
+        },
+        {
+          title: 'OngkoSir Solution',
+          body: 'A mother or father watches the calm Bengali step-by-step explanation first and immediately knows how to guide their child.'
+        },
+        {
+          title: 'Outcome',
+          body: 'Parents become confident home mentors—building strong Class 1–5 math habits without expensive private tuition.'
+        }
+      ],
+      teachers: [
+        {
+          title: 'The Problem Today',
+          body: 'Many school and local math teachers lack structured training in visual explanation and standardized exam-copy formatting.'
+        },
+        {
+          title: 'OngkoSir Solution',
+          body: 'Every lecture models exact micro-step pacing, color-coded algebraic grouping, and clean board-ready presentation.'
+        },
+        {
+          title: 'Outcome',
+          body: 'Teachers level up their classroom pedagogy and deliver clearer, higher-scoring instruction across Bangladesh and beyond.'
+        }
+      ]
+    };
+
+    const audienceCard = document.getElementById('audienceCard');
+    const audTabs = document.querySelectorAll('.aud-tab');
+
+    function renderAudience(key) {
+      audienceCard.innerHTML = audienceData[key].map((item) => `
+        <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-xs step-animate">
+          <h3 class="text-sm font-bold uppercase tracking-wide text-sky-700">${item.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-700">${item.body}</p>
+        </div>
+      `).join('');
+
+      audTabs.forEach((tab) => {
+        if (tab.dataset.aud === key) {
+          tab.className = 'aud-tab rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-bold text-white shadow-sm transition';
+        } else {
+          tab.className = 'aud-tab rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-100 transition';
+        }
+      });
+    }
+
+    audTabs.forEach((tab) => {
+      tab.addEventListener('click', () => renderAudience(tab.dataset.aud));
+    });
+
+    // --- bKash Merchant Copy & Safe Form Validation ---
+    const btnCopyBkash = document.getElementById('btnCopyBkash');
+    const copyBkashStatus = document.getElementById('copyBkashStatus');
+    const bkashForm = document.getElementById('bkashForm');
+    const bkashFormMessage = document.getElementById('bkashFormMessage');
+
+    btnCopyBkash.addEventListener('click', () => {
+      const num = '01707553755';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(num).then(() => {
+          copyBkashStatus.classList.remove('hidden');
+        }).catch(() => {
+          fallbackCopy(num);
+        });
+      } else {
+        fallbackCopy(num);
+      }
+    });
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      copyBkashStatus.classList.remove('hidden');
+    }
+
+    bkashForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const phone = document.getElementById('payerPhone').value.trim();
+      const trx = document.getElementById('payerTrxId').value.trim().toUpperCase();
+      const role = document.getElementById('payerAudience').value;
+
+      bkashFormMessage.classList.remove('hidden', 'bg-red-50', 'text-red-700', 'border-red-200', 'bg-emerald-50', 'text-emerald-800', 'border-emerald-200');
+      bkashFormMessage.classList.add('border');
+
+      if (!/^01[3-9]\d{8}$/.test(phone)) {
+        bkashFormMessage.classList.add('bg-red-50', 'text-red-700', 'border-red-200');
+        bkashFormMessage.textContent = 'Please enter a valid 11-digit Bangladeshi mobile number (01XXXXXXXXX).';
+        return;
+      }
+      if (!/^[A-Z0-9]{6,20}$/.test(trx)) {
+        bkashFormMessage.classList.add('bg-red-50', 'text-red-700', 'border-red-200');
+        bkashFormMessage.textContent = 'Please enter a valid alphanumeric bKash TrxID (6–20 characters).';
+        return;
+      }
+
+      bkashFormMessage.classList.add('bg-emerald-50', 'text-emerald-800', 'border-emerald-200');
+      bkashFormMessage.textContent = `Reference recorded for ${role} (${phone}) with TrxID ${trx}. Keep this TrxID safe—live server verification will activate once backend is connected.`;
+    });
+
+    // Initial render
+    setLectureLang('bn');
+    renderAudience('students');
+  </script>
+</body>
+</html>
