@@ -1,0 +1,8 @@
+User-agent: *
+
+Allow: /
+
+
+
+Sitemap: https://www.google.com/search?q=https://ongkosir.com/sitemap.xml
+
