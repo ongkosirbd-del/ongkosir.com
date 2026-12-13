@@ -3,6 +3,10 @@ on:
   schedule:
     - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
+  # Also run when the updater itself changes.
+  push:
+    branches: [main]
+    paths: ['.github/workflows/videos.yml', 'scripts/**']
 permissions:
   contents: write
   pages: write
