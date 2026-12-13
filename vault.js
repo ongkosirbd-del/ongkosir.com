@@ -30,6 +30,8 @@
     ['EXCbJ9H2beo', '4:16 Beyond The Classroom | Episode 01'],
     ['MMWkYKj-HOY', 'ত্রিকোণমিতি | অনুশীলনী ৭.৪ | Lecture 01'], ['CzY3VbKkfP0', 'ত্রিকোণমিতি | অনুশীলনী ৭.৪ | Lecture 02'], ['bqofBDy01S8', 'ত্রিকোণমিতি | Exercise 7.4 | Lecture 03']
   ].map(([yt, title], i) => ({ id: -(200 + i), klass: 'HSC', title, yt, is_short: false, is_free: true }));
+  // The whole channel, refreshed by .github/workflows/videos.yml.
+  let channel = [];
   let videos = sample;
   let isSample = true;
   let prices = { '1-5': 400, 6: 500, 7: 500, 8: 600, SSC: 800, HSC: 1200 };
@@ -50,7 +52,11 @@
         <span class="brand relative flex aspect-video items-center justify-center overflow-hidden text-4xl text-white ${can ? '' : 'opacity-60'}">${v.yt ? `<img src="${thumb(v.yt)}" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover">` : ''}<span class="relative drop-shadow">${can ? '▶' : '🔒'}</span><span class="absolute left-2 top-2 rounded-md px-2 py-0.5 text-xs font-bold ${can ? 'bg-emerald-500' : 'bg-slate-900'}">${v.is_free ? 'ফ্রি' : can ? 'খোলা' : 'লক'}</span></span>
         <span class="block p-3 text-sm font-bold">${(i + 1).toLocaleString('bn-BD')}. ${esc(v.title)}</span></button>`;
     }).join('') || '<p class="text-slate-500">এই শ্রেণির ভিডিও শীঘ্রই আসছে।</p>';
-    $('shortRow').innerHTML = reels.concat(videos.filter((v) => v.is_short)).map((v) => `<button type="button" data-video="${v.id}" class="brand relative flex aspect-[9/16] w-36 shrink-0 snap-start items-center justify-center overflow-hidden rounded-2xl text-3xl text-white sm:w-44">${v.yt ? `<img src="${thumb(v.yt)}" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover">` : ''}<span class="relative drop-shadow">▶</span><span class="absolute inset-x-0 bottom-0 bg-black/60 p-3 text-left text-xs font-bold">${esc(v.title)}</span></button>`).join('');
+    const card = (v) => `<button type="button" data-video="${v.id}" class="brand relative flex h-64 shrink-0 ${v.is_short ? 'aspect-[9/16]' : 'aspect-video'} snap-start items-center justify-center overflow-hidden rounded-2xl text-3xl text-white sm:h-80">${v.yt ? `<img src="${thumb(v.yt)}" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover">` : ''}<span class="relative drop-shadow">▶</span><span class="keep-bn absolute inset-x-0 bottom-0 bg-black/60 p-3 text-left text-xs font-bold">${esc(v.title)}</span></button>`;
+    const latest = channel.length ? channel.slice(0, 12) : reels;
+    $('shortRow').innerHTML = latest.concat(videos.filter((v) => v.is_short)).map(card).join('');
+    $('popularBox').hidden = !channel.length;
+    $('popularRow').innerHTML = channel.slice().sort((a, b) => b.views - a.views).slice(0, 12).map(card).join('');
     $('freeGrid').innerHTML = lectures.map((v) => `<button type="button" data-video="${v.id}" class="overflow-hidden rounded-2xl border border-slate-200 bg-white text-left">
       <span class="brand relative flex aspect-video items-center justify-center overflow-hidden text-4xl text-white"><img src="${thumb(v.yt)}" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover"><span class="relative drop-shadow">▶</span></span>
       <span class="block p-3 text-sm font-bold">${esc(v.title)}</span></button>`).join('');
@@ -83,7 +89,7 @@
   const message = (text) => `<p class="mt-3 rounded-xl bg-slate-100 p-4 text-sm">${text}</p>`;
 
   async function play(id) {
-    const v = reels.concat(lectures, videos).find((x) => x.id === id);
+    const v = reels.concat(lectures, channel, videos).find((x) => x.id === id);
     const frame = `brand mt-3 flex items-center justify-center overflow-hidden rounded-xl text-center text-sm text-slate-200 ${v.is_short ? 'mx-auto aspect-[9/16] max-h-[65vh]' : 'aspect-video'}`;
     const unlock = v.yt ? '' : `<button type="button" data-unlock="${v.klass}" class="mt-3 w-full rounded-xl bg-emerald-600 py-2.5 font-bold text-white">${taka(prices[v.klass])} — আনলক করুন</button>`;
     if (!v.is_free && !open.has(v.klass)) return dialog(v.title, message(`🔒 এই ভিডিওটি পেইড। ${label(v.klass)}-এর পেমেন্ট যাচাই হলে খুলবে।`) + unlock);
@@ -151,6 +157,11 @@
   $('videoDialog').addEventListener('close', () => { $('videoDialog').innerHTML = ''; });
 
   render();
+  // The query string skips any stale cached copy.
+  fetch(`videos.json?t=${Math.floor(Date.now() / 600000)}`).then((r) => (r.ok ? r.json() : [])).then((rows) => {
+    channel = rows.map((v, i) => ({ id: -(1000 + i), title: v.title, yt: v.yt, views: v.views, is_short: v.short, is_free: true }));
+    render();
+  }).catch(() => {});
   if (db) db.auth.onAuthStateChange((_e, session) => {
     user = session?.user || null;
     setTimeout(load, 0); // Supabase calls must not run inside this callback.
