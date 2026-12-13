@@ -15,6 +15,7 @@
   </style>
   <link rel="stylesheet" href="fonts.css">
   <link rel="stylesheet" href="mobile.css">
+  <link rel="stylesheet" href="ui3d.css">
 </head>
 <body class="bg-slate-50 text-slate-900">
 
@@ -42,29 +43,18 @@
       <h1 class="text-3xl font-bold leading-snug sm:text-5xl sm:leading-tight">দেখে বুঝি, বুঝে লিখি, <span class="text-sky-300">লিখে শিখি</span></h1>
       <p class="mt-3 text-slate-200">আপনার শ্রেণি বেছে নিন</p>
       <div class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <button type="button" data-level="১–৫" data-jump class="rounded-2xl border border-white/20 bg-white/10 p-3"><span class="flex h-20 items-center justify-center rounded-xl bg-emerald-500 text-2xl font-bold">১–৫</span><span class="mt-2 block text-sm font-semibold">প্রাথমিক</span></button>
-        <button type="button" data-level="৬–৮" data-jump class="rounded-2xl border border-white/20 bg-white/10 p-3"><span class="flex h-20 items-center justify-center rounded-xl bg-teal-500 text-2xl font-bold">৬–৮</span><span class="mt-2 block text-sm font-semibold">নিম্ন মাধ্যমিক</span></button>
-        <button type="button" data-level="SSC" data-jump class="rounded-2xl border border-white/20 bg-white/10 p-3"><span class="flex h-20 items-center justify-center rounded-xl bg-amber-500 text-2xl font-bold">SSC</span><span class="mt-2 block text-sm font-semibold">৯ম–১০ম শ্রেণি</span></button>
-        <button type="button" data-level="HSC" data-jump class="rounded-2xl border border-white/20 bg-white/10 p-3"><span class="flex h-20 items-center justify-center rounded-xl bg-sky-500 text-2xl font-bold">HSC</span><span class="mt-2 block text-sm font-semibold">একাদশ–দ্বাদশ</span></button>
+        <button type="button" data-level="১–৫" data-jump class="tile c-green"><b>১–৫</b><span>প্রাথমিক</span></button>
+        <button type="button" data-level="৬–৮" data-jump class="tile c-purple"><b>৬–৮</b><span>নিম্ন মাধ্যমিক</span></button>
+        <button type="button" data-level="SSC" data-jump class="tile c-orange"><b>SSC</b><span>৯ম–১০ম শ্রেণি</span></button>
+        <button type="button" data-level="HSC" data-jump class="tile c-blue"><b>HSC</b><span>একাদশ–দ্বাদশ</span></button>
+        <div id="admission" class="tile c-pink col-span-2 scroll-mt-16"><b class="tile-long">🎓 পাবলিক বিশ্ববিদ্যালয় ভর্তি প্রস্তুতি</b><span>শীঘ্রই আসছে</span></div>
+        <div id="jobprep" class="tile c-red col-span-2 scroll-mt-16"><b class="tile-long">💼 চাকরির প্রস্তুতি</b><span>শীঘ্রই আসছে</span></div>
       </div>
-      <a href="#materials" class="mt-8 flex items-center justify-between gap-3 rounded-2xl border border-white/20 bg-white/10 p-4 text-left"><span><b class="block text-lg">📦 বই ও খাতা ঘরে বসে নিন</b><span class="text-sm text-slate-200">পার্সেলে আপনার ঠিকানায়</span></span><span class="text-2xl">→</span></a>
+      <a href="#materials" class="tile c-teal mt-8 !flex-row !justify-between !text-left"><span><b class="tile-long block">📦 বই ও খাতা ঘরে বসে নিন</b><span class="text-sm text-white">পার্সেলে আপনার ঠিকানায়</span></span><span class="text-2xl">→</span></a>
     </div>
   </section>
 
   <main class="mx-auto max-w-6xl px-4">
-    <div class="grid gap-4 pt-8 sm:grid-cols-2">
-      <section id="admission" class="scroll-mt-16 rounded-3xl bg-sky-100/70 p-5">
-        <p class="text-3xl" aria-hidden="true">🎓</p>
-        <h2 class="mt-2 text-xl font-bold">পাবলিক বিশ্ববিদ্যালয় ভর্তি প্রস্তুতি</h2>
-        <p class="mt-2 inline-block rounded-full bg-white px-3 py-1 text-sm font-semibold text-sky-800">শীঘ্রই আসছে</p>
-      </section>
-      <section id="jobprep" class="scroll-mt-16 rounded-3xl bg-sky-100/70 p-5">
-        <p class="text-3xl" aria-hidden="true">💼</p>
-        <h2 class="mt-2 text-xl font-bold">চাকরির প্রস্তুতি</h2>
-        <p class="mt-2 inline-block rounded-full bg-white px-3 py-1 text-sm font-semibold text-sky-800">শীঘ্রই আসছে</p>
-      </section>
-    </div>
-
     <section id="shorts" class="scroll-mt-16 py-8">
       <h2 class="text-2xl font-bold">▶ 1 Minute Hack</h2>
       <p class="mt-1 text-sm text-slate-600">এক মিনিটে একটি কৌশল। পাশে সরিয়ে দেখুন।</p>
@@ -330,8 +320,10 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
   <script src="config.js"></script>
   <script src="vault.js"></script>
+  <script src="roles.js"></script>
   <script src="books.js"></script>
   <script src="orders.js"></script>
   <script src="i18n.js"></script>
+  <script src="click.js"></script>
 </body>
 </html>

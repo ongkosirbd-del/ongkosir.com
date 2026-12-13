@@ -13,3 +13,9 @@ Do not publish these changes until steps 1–6 work, or visitors cannot log in o
 Daily use: open `https://ongkosir.com/admin.html`, compare each TrxID with your bKash statement, then Approve or Reject.
 
 Not covered yet: lesson content is still public (it is inside `index.html`). To sell access, paid lessons must move into the database behind a "has an active plan" rule.
+
+## ID accounts (students, parents, teachers)
+1. Supabase > Authentication > Users > Add user > Create new user. Email `st-1001@id.ongkosir.com` (parent `pr-1001@...`, teacher `tr-101@...`), set a password, tick "Auto Confirm User".
+2. Turn off Authentication > Sign In / Providers > "Allow new users to sign up", so nobody can register an ID themselves.
+3. Link a parent or teacher to a student in `admin.html` (after `family.sql`).
+The owner still logs in to `admin.html` with Google.

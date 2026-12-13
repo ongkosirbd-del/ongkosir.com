@@ -37,6 +37,14 @@
     <div id="orderList"></div>
   </section>
 
+  <section id="linkAdmin" hidden>
+    <h2>Parents and teachers</h2>
+    <form id="linkForm">
+      <p><input name="watcher" required placeholder="Parent or teacher ID (PR-1001)" size="28"> <input name="student" required placeholder="Student ID (ST-1001)" size="22"> <button>Link</button></p>
+    </form>
+    <div id="linkList"></div>
+  </section>
+
   <section id="bookAdmin" hidden>
     <h2>PDF books</h2>
     <form id="bookForm">
@@ -73,6 +81,7 @@
       loadVideos();
       loadBooks();
       loadOrders();
+      loadLinks();
       // Clear only now: two login events can run load() at once and would list each payment twice.
       list.textContent = '';
       note.textContent = data.length ? `${data.length} waiting` : 'No payments are waiting.';
@@ -158,6 +167,30 @@
         }
       }
     }
+
+    // Stays hidden until supabase/family.sql has been run.
+    async function loadLinks() {
+      const { data, error } = await db.rpc('list_links');
+      document.getElementById('linkAdmin').hidden = !!error;
+      if (error) return;
+      const box = document.getElementById('linkList');
+      box.textContent = data.length ? '' : 'No links yet.';
+      for (const l of data) {
+        const row = add(box, 'p', `${l.watcher} sees ${l.student} `);
+        add(row, 'button', 'Remove').addEventListener('click', async () => {
+          await db.rpc('unlink_ids', { p_watcher: l.watcher_id, p_student: l.student_id });
+          loadLinks();
+        });
+      }
+    }
+    document.getElementById('linkForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const f = e.target.elements;
+      const { error } = await db.rpc('link_ids', { p_watcher: f.namedItem('watcher').value, p_student: f.namedItem('student').value });
+      if (error) return alert(error.message);
+      e.target.reset();
+      loadLinks();
+    });
 
     // Cover picture for the store card: page 1 as a small JPG.
     async function makeCover(blob) {

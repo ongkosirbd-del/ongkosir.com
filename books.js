@@ -69,7 +69,7 @@
   async function read(book) {
     if (app.user()) {
       const { data } = await db.storage.from('books').createSignedUrl(book.file, 60);
-      if (data) return show(book.title, data.signedUrl, app.user().email);
+      if (data) { app.log?.('ebook', book.title); return show(book.title, data.signedUrl, app.user().email.split('@')[0].toUpperCase()); }
     }
     app.pay('book-' + book.id, book.title, book.price, 'যাচাইয়ের পর পুরো বই খুলবে।');
   }
@@ -79,6 +79,7 @@
     if (!b) return;
     const book = books.find((x) => x.id === Number(b.dataset.preview || b.dataset.buy || b.dataset.cart));
     if (!book) return;
+    if (b.dataset.preview) app.log?.('preview', book.title);
     if (b.dataset.preview) show(book.title, db.storage.from('book-previews').getPublicUrl(book.file).data.publicUrl);
     else if (b.dataset.cart) toCart(book);
     else read(book);

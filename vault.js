@@ -1,4 +1,4 @@
-// Video vault, shorts, Google login and class-pass payment. Access is decided by supabase/videos.sql;
+// Video vault, shorts, ID login and class-pass payment. Access is decided by supabase/videos.sql;
 // the page only shows what the database agrees to hand over.
 (() => {
   const $ = (id) => document.getElementById(id);
@@ -54,7 +54,7 @@
     $('freeGrid').innerHTML = lectures.map((v) => `<button type="button" data-video="${v.id}" class="overflow-hidden rounded-2xl border border-slate-200 bg-white text-left">
       <span class="brand relative flex aspect-video items-center justify-center overflow-hidden text-4xl text-white"><img src="${thumb(v.yt)}" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover"><span class="relative drop-shadow">▶</span></span>
       <span class="block p-3 text-sm font-bold">${esc(v.title)}</span></button>`).join('');
-    $('login').textContent = user ? 'Logout' : 'লগইন';
+    $('login').textContent = user ? 'অ্যাকাউন্ট' : 'লগইন';
   }
 
   async function load() {
@@ -87,23 +87,24 @@
     const frame = `brand mt-3 flex items-center justify-center overflow-hidden rounded-xl text-center text-sm text-slate-200 ${v.is_short ? 'mx-auto aspect-[9/16] max-h-[65vh]' : 'aspect-video'}`;
     const unlock = v.yt ? '' : `<button type="button" data-unlock="${v.klass}" class="mt-3 w-full rounded-xl bg-emerald-600 py-2.5 font-bold text-white">${taka(prices[v.klass])} — আনলক করুন</button>`;
     if (!v.is_free && !open.has(v.klass)) return dialog(v.title, message(`🔒 এই ভিডিওটি পেইড। ${label(v.klass)}-এর পেমেন্ট যাচাই হলে খুলবে।`) + unlock);
+    window.ongkosir.log?.('video', v.title);
     // A reel with a YouTube id plays from YouTube and needs no video file on the site.
     if (v.yt) return dialog(v.title, `<div class="${frame}">${youtube(v.yt, 'allowfullscreen')}</div>`);
     if (isSample) return dialog(v.title, `<div class="${frame} p-4">▶ নমুনা: আসল ভিডিও যোগ করলে এখানে চলবে</div>`);
     const { data } = await db.from('video_links').select('youtube_id').eq('video_id', id).maybeSingle();
     if (!data) return dialog(v.title, message('ভিডিওটি এখন খোলা যাচ্ছে না।'));
-    const mark = v.is_free ? '' : `<span class="wm">${esc(user?.email || '')} • ongkosir.com</span>`;
+    const mark = v.is_free ? '' : `<span class="wm">${esc(user?.email?.split('@')[0] || '')} • ongkosir.com</span>`;
     dialog(v.title, `<div class="${frame} relative">${youtube(data.youtube_id, v.is_free ? 'allowfullscreen' : '')}${mark}</div>`);
   }
 
   function signIn() {
     if (!db) return dialog('লগইন', message('লগইন এখন চালু নেই।'));
-    db.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } });
+    window.ongkosir.openLogin(); // roles.js
   }
 
   // One payment form for class passes and books; planCode must exist in the plans table.
   function pay(planCode, title, price, after) {
-    if (!user) return dialog(title, message('পেমেন্ট জমা দিতে আগে লগইন করুন।') + '<button type="button" data-signin class="mt-3 w-full rounded-xl bg-slate-900 py-2.5 font-bold text-white">Google দিয়ে লগইন</button>');
+    if (!user) return dialog(title, message('পেমেন্ট জমা দিতে আগে লগইন করুন।') + '<button type="button" data-signin class="mt-3 w-full rounded-xl bg-slate-900 py-2.5 font-bold text-white">লগইন করুন</button>');
     dialog(title, message(`bKash থেকে <b>${BKASH}</b> মার্চেন্ট নম্বরে <b>${taka(price)}</b> পেমেন্ট করুন, তারপর TrxID দিন। ${after}`) +
       `<form id="payForm" data-code="${planCode}" class="mt-3 space-y-3 text-sm">
         <input name="phone" required placeholder="যে নম্বর থেকে পাঠিয়েছেন (01XXXXXXXXX)" class="w-full rounded-xl border border-slate-300 px-3 py-2">
@@ -114,7 +115,7 @@
       </form>`);
   }
   const payForm = (k) => pay(code(k), `${label(k)}: সব ভিডিও`, prices[k], 'যাচাইয়ের পর ভিডিও খুলবে।');
-  window.ongkosir = { db, esc, taka, dialog, message, pay, user: () => user };
+  window.ongkosir = { db, esc, taka, dialog, message, pay, signIn, user: () => user };
 
   document.addEventListener('submit', async (e) => {
     if (e.target.id !== 'payForm') return;
@@ -136,7 +137,7 @@
     if (b.dataset.video) play(Number(b.dataset.video));
     if (b.dataset.unlock) payForm(b.dataset.unlock);
     if ('signin' in b.dataset) signIn();
-    if (b.id === 'login') user ? db.auth.signOut() : signIn();
+    if (b.id === 'login') db ? window.ongkosir.openLogin() : signIn();
   });
   // Deterrents only: no web page can block screenshots or screen recording.
   $('videoDialog').addEventListener('contextmenu', (e) => e.preventDefault());

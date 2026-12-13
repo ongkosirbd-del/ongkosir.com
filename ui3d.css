@@ -1,0 +1,66 @@
+/* Glossy 3D tabs and buttons: glass edge, violet glow, press down on click. */
+header nav a, header button, .app-bar > *, #pdfGrid button, #pdfGrid select, #orderButton, .tile {
+  transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
+}
+header nav a, header button, #pdfGrid button {
+  border: 1px solid rgba(255,255,255,.35) !important; border-radius: 999px !important; color: #fff !important;
+  background: linear-gradient(180deg, rgba(255,255,255,.38), rgba(255,255,255,0) 48%), linear-gradient(90deg, #2b2f7a, #7c1fe0) !important;
+  box-shadow: inset 0 -3px 6px rgba(0,0,0,.28), inset 0 1px 1px rgba(255,255,255,.6), 0 4px 0 #1c1452, 0 7px 14px rgba(99,52,235,.35);
+}
+header nav { padding: 6px 2px 10px; }
+header nav a { padding: .25rem .8rem; }
+.app-bar { background: #1b1e45 !important; border-top: 0 !important; gap: .4rem; padding: .45rem .4rem calc(.6rem + env(safe-area-inset-bottom)) !important; }
+.app-bar > * {
+  min-height: 3.6rem !important; border-radius: 1.1rem; border: 1px solid rgba(255,255,255,.22); color: #fff !important;
+  background: linear-gradient(180deg, rgba(255,255,255,.26), rgba(255,255,255,0) 48%), linear-gradient(135deg, #30337e, #7c1fe0) !important;
+  box-shadow: inset 0 -3px 6px rgba(0,0,0,.3), inset 0 1px 1px rgba(255,255,255,.5), 0 3px 0 #0e0b33, 0 0 12px rgba(124,31,224,.55);
+}
+/* Class and preparation buttons: one solid button, all text inside. */
+.tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .15rem; min-height: 6.5rem; padding: .75rem; border-radius: 1.4rem; border: 1px solid rgba(255,255,255,.45); color: #fff; text-align: center; text-shadow: 0 1px 3px rgba(0,0,0,.35); }
+.tile b { font-size: 1.9rem; line-height: 1.2; }
+.tile b.tile-long { font-size: 1.15rem; line-height: 1.5; }
+.tile span { font-size: .85rem; font-weight: 700; }
+/* One vibrant colour each: --a face, --b lower face, --d the 3D edge. */
+.c-green  { --a: #22d37a; --b: #059652; --d: #046138; }
+.c-purple { --a: #a46bff; --b: #6d28d9; --d: #431a8c; }
+.c-orange { --a: #ffb020; --b: #ea6a00; --d: #9a4300; }
+.c-blue   { --a: #38bdf8; --b: #0369d9; --d: #05468c; }
+.c-pink   { --a: #ff5fb0; --b: #d6176f; --d: #8c0d48; }
+.c-red    { --a: #ff6b5e; --b: #d81f26; --d: #8c1016; }
+.c-teal   { --a: #2dd4bf; --b: #0d8a7c; --d: #07564e; }
+header nav a:nth-child(6n+1), header button:nth-of-type(2), .app-bar > :nth-child(1), #pdfGrid [data-cart] { --a: #22d37a; --b: #059652; --d: #046138; }
+header nav a:nth-child(6n+2), .app-bar > :nth-child(2) { --a: #ff5fb0; --b: #d6176f; --d: #8c0d48; }
+header nav a:nth-child(6n+3), .app-bar > :nth-child(3), #pdfGrid [data-preview] { --a: #38bdf8; --b: #0369d9; --d: #05468c; }
+header nav a:nth-child(6n+4), .app-bar > :nth-child(4), #orderButton { --a: #ffb020; --b: #ea6a00; --d: #9a4300; }
+header nav a:nth-child(6n+5), header button { --a: #a46bff; --b: #6d28d9; --d: #431a8c; }
+header nav a:nth-child(6n) { --a: #ff6b5e; --b: #d81f26; --d: #8c1016; }
+.tile, header nav a, header button, .app-bar > *, #pdfGrid button, #orderButton {
+  background: linear-gradient(180deg, rgba(255,255,255,.4), rgba(255,255,255,0) 45%), linear-gradient(180deg, var(--a, #a46bff), var(--b, #6d28d9)) !important;
+  box-shadow: inset 0 -3px 8px rgba(0,0,0,.22), inset 0 1px 2px rgba(255,255,255,.7), 0 5px 0 var(--d, #431a8c), 0 9px 18px rgba(0,0,0,.22);
+}
+header nav a:active, header button:active, .app-bar > *:active, #pdfGrid button:active, .tile:active {
+  transform: translateY(4px); box-shadow: inset 0 3px 8px rgba(0,0,0,.45); filter: brightness(1.15);
+}
+
+/* Blue theme with see-through glass buttons and large 3D lettering. */
+body { background: #e8f0ff !important; }
+header { background: #041562 !important; border-color: #0a2288 !important; }
+header a { color: #fff; }
+.app-bar { background: #041562 !important; }
+.tile, header nav a, header button, .app-bar > *, #pdfGrid button, #orderButton {
+  background: linear-gradient(180deg, rgba(255,255,255,.45), rgba(255,255,255,.06) 45%, rgba(255,255,255,0)), color-mix(in srgb, var(--b, #6d28d9) var(--see, 55%), transparent) !important;
+  border: 1.5px solid color-mix(in srgb, var(--a, #a46bff) 75%, white) !important;
+  box-shadow: inset 0 1px 2px rgba(255,255,255,.8), inset 0 -6px 14px color-mix(in srgb, var(--a, #a46bff) 45%, transparent), 0 5px 0 color-mix(in srgb, var(--d, #431a8c) 70%, transparent), 0 10px 20px color-mix(in srgb, var(--a, #a46bff) 40%, transparent);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  text-shadow: 0 1px 0 var(--d, #431a8c), 0 2px 0 var(--d, #431a8c), 0 3px 0 var(--d, #431a8c), 0 5px 8px rgba(0,0,0,.45);
+  font-weight: 800 !important; letter-spacing: .01em;
+}
+/* Buttons on white cards need more colour behind white letters. */
+#pdfGrid button, #orderButton { --see: 85%; font-size: 1.1rem !important; min-height: 3rem; }
+header nav a, header button { font-size: 1rem !important; }
+.tile b { font-size: 2.8rem; font-weight: 800; }
+.tile b.tile-long { font-size: 1.45rem; }
+.tile span { font-size: 1rem; }
+.app-bar > * { font-size: 1rem !important; }
+.app-bar b { font-size: 1.5rem; }
+@media (max-width: 639px) { #pdfGrid button { font-size: 1rem !important; } }
