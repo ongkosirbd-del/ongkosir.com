@@ -14,13 +14,14 @@
     dialog::backdrop { background: rgba(2, 6, 23, .6); }
   </style>
   <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="mobile.css">
 </head>
 <body class="bg-slate-50 text-slate-900">
 
   <header class="sticky top-0 z-20 border-b border-slate-200 bg-white">
     <div class="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4">
       <a href="#" class="flex items-center gap-2 font-extrabold"><span class="brand flex h-8 w-8 items-center justify-center rounded-xl text-white">অ</span><span class="hidden sm:inline">ongkosir<span class="text-sky-600">.com</span></span></a>
-      <nav class="flex min-w-0 flex-1 gap-3 overflow-x-auto whitespace-nowrap text-sm font-semibold text-slate-600">
+      <nav class="app-hide flex min-w-0 flex-1 gap-3 overflow-x-auto whitespace-nowrap text-sm font-semibold text-slate-600">
         <a href="#freeclass" class="hover:text-slate-900">ফ্রি ক্লাস</a>
         <a href="#shorts" class="hover:text-slate-900">Shorts</a>
         <a href="#materials" class="hover:text-slate-900">বই ও খাতা</a>
@@ -28,9 +29,9 @@
         <a href="index.html" class="hidden hover:text-slate-900 sm:inline">ফ্রি লেকচার</a>
       </nav>
       <input id="search" type="search" placeholder="কোর্স খুঁজুন..." aria-label="কোর্স খুঁজুন" hidden class="w-56 rounded-full border border-slate-300 px-4 py-1.5 text-sm">
-      <button id="langToggle" type="button" aria-label="Language" class="rounded-full border border-slate-300 px-2.5 py-1.5 text-xs font-bold">EN</button>
+      <button id="langToggle" style="margin-left:auto" type="button" aria-label="Language" class="rounded-full border border-slate-300 px-2.5 py-1.5 text-xs font-bold">EN</button>
       <button id="login" type="button" class="rounded-full bg-emerald-600 px-3 py-1.5 text-sm font-bold text-white">লগইন</button>
-      <button id="openCart" type="button" class="rounded-full bg-slate-900 px-4 py-1.5 text-sm font-bold text-white">ঝুড়ি <span id="cartCount">0</span></button>
+      <button id="openCart" type="button" class="app-hide rounded-full bg-slate-900 px-4 py-1.5 text-sm font-bold text-white">ঝুড়ি <span id="cartCount">0</span></button>
     </div>
   </header>
 
@@ -160,6 +161,12 @@
 
   <dialog id="videoDialog" class="w-[min(92vw,34rem)] rounded-2xl p-4"></dialog>
 
+  <nav class="app-bar" aria-label="মেনু">
+    <a href="index.html"><b aria-hidden="true">🏠</b><span>হোম</span></a>
+    <a href="#freeclass"><b aria-hidden="true">▶</b><span>ক্লাস</span></a>
+    <a href="#materials"><b aria-hidden="true">📚</b><span>বই</span></a>
+    <button type="button" onclick="openCart.click()"><b aria-hidden="true">🛒</b><span>ঝুড়ি</span></button>
+  </nav>
   <dialog id="cartDialog" class="w-[min(92vw,34rem)] rounded-2xl p-5">
     <div class="flex items-center justify-between"><h3 class="text-lg font-bold">আপনার ঝুড়ি</h3><button type="button" data-close aria-label="বন্ধ করুন" class="px-2 text-slate-500">✕</button></div>
     <div id="cartItems" class="mt-3 space-y-2 text-sm"></div>

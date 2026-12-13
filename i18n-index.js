@@ -1,5 +1,6 @@
 // English for index.html and account.js. Add a pair for every new Bangla string.
 window.I18N_WORDS = {
+ "হোম": "Home", "কিনুন": "Buy", "মেনু": "Menu", "বই": "Books",
  "📚 ম্যাজিক নোট: ই-বুক ও ছাপা বই →": "📚 Magic Notes: ebooks and printed books →",
  "ongkosir.com — বুঝে শিখুন গণিত, লিখুন নির্ভুল পরীক্ষার খাতায় (Class 1–12 | SSC | HSC)": "ongkosir.com — Understand math, write a flawless exam copy (Class 1–12 | SSC | HSC)",
  "ongkosir.com — বুঝে শিখুন গণিত, লিখুন নির্ভুল পরীক্ষার খাতায়": "ongkosir.com — Understand math, write a flawless exam copy",

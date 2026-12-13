@@ -139,6 +139,7 @@
     }
   </style>
   <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="mobile.css">
 </head>
 <body data-theme="blue" class="antialiased selection:bg-sky-200 selection:text-slate-900">
 
@@ -194,7 +195,7 @@
     </div>
   </header>
 
-  <a href="store.html" class="block bg-emerald-600 px-3 py-2 text-center text-xs font-bold text-white hover:bg-emerald-700">📚 ম্যাজিক নোট: ই-বুক ও ছাপা বই →</a>
+  <a href="store.html" class="app-hide block bg-emerald-600 px-3 py-2 text-center text-xs font-bold text-white hover:bg-emerald-700">📚 ম্যাজিক নোট: ই-বুক ও ছাপা বই →</a>
 
   <!-- Main YouTube App Shell: Left Sidebar + Right Content -->
   <div id="top" class="mx-auto flex max-w-[1600px]">
@@ -604,7 +605,7 @@
   </div>
 
   <!-- Floating Math Finder Chatbot -->
-  <div class="fixed bottom-5 right-5 z-50 flex flex-col items-end">
+  <div class="app-fab fixed bottom-5 right-5 z-50 flex flex-col items-end">
     <div id="chatbotWindow" class="mb-3 hidden w-[340px] sm:w-[370px] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl step-animate">
       <div class="brand-gradient flex items-center justify-between px-4 py-3 text-white">
         <div>
@@ -1719,5 +1720,11 @@
   <script src="account.js"></script>
   <script src="i18n-index.js"></script>
   <script src="i18n.js"></script>
+  <nav class="app-bar" aria-label="মেনু">
+    <a href="#top"><b aria-hidden="true">🏠</b><span>হোম</span></a>
+    <a href="#curriculum"><b aria-hidden="true">▶</b><span>ক্লাস</span></a>
+    <a href="store.html"><b aria-hidden="true">📚</b><span>বই</span></a>
+    <a href="store.html#materials"><b aria-hidden="true">🛒</b><span>কিনুন</span></a>
+  </nav>
 </body>
 </html>

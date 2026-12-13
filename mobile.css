@@ -1,0 +1,12 @@
+/* Phone layout (below 640px). Desktop is unchanged. */
+.app-bar { display: none; }
+@media (max-width: 639px) {
+  body { padding-bottom: calc(4.25rem + env(safe-area-inset-bottom)); }
+  .app-bar { display: grid; grid-template-columns: repeat(4, 1fr); position: fixed; inset: auto 0 0 0; z-index: 40; background: #fff; border-top: 1px solid #e2e8f0; padding-bottom: env(safe-area-inset-bottom); }
+  .app-bar > * { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 4.25rem; font-size: 13px; font-weight: 700; color: #0f172a; }
+  .app-bar b { font-size: 20px; line-height: 1.3; }
+  .app-hide { display: none !important; }
+  .app-fab { bottom: calc(5rem + env(safe-area-inset-bottom)) !important; }
+  #pdfGrid { gap: .75rem; }
+  #pdfGrid button, #pdfGrid select { min-height: 2.75rem; }
+}
