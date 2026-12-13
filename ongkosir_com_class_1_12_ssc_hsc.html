@@ -1,0 +1,1880 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ongkosir.com — বুঝে শিখুন গণিত, লিখুন নির্ভুল পরীক্ষার খাতায় (Class 1–12 | SSC | HSC)</title>
+  <meta name="description" content="ongkosir.com-এ ক্লাস ১–১২, এসএসসি ও এইচএসসি গণিতের প্রতিটি অঙ্কের ভিজ্যুয়াল কনসেপ্ট এবং পরীক্ষার সাদা খাতায় লেখার নির্ভুল ধাপ একসাথে শিখুন (বাংলা ও ইংরেজি ভার্সন)।" />
+  <meta name="keywords" content="ongkosir, ongkosir.com, অঙ্ক স্যার, গণিত শিক্ষা, HSC Higher Math, SSC Math, Class 1-12 Math Bangladesh, Bangla Version Math, English Version Math" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://ongkosir.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ongkosir.com/" />
+  <meta property="og:site_name" content="ongkosir.com" />
+  <meta property="og:title" content="ongkosir.com — বুঝে শিখুন গণিত, লিখুন নির্ভুল পরীক্ষার খাতায়" />
+  <meta property="og:description" content="বাম পাশে ভিজ্যুয়াল কনসেপ্ট, ডান পাশে পরীক্ষার সাদা খাতা—ক্লাস ১–১২, এসএসসি ও এইচএসসি গণিতের বাংলা ও ইংরেজি ভার্সন লেকচার।" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ongkosir.com — বুঝে শিখুন গণিত, লিখুন নির্ভুল পরীক্ষার খাতায়" />
+  <meta name="twitter:description" content="ক্লাস ১–১২ গণিতের প্রতিটি অঙ্কের কনসেপ্ট ও পরীক্ষার খাতায় লেখার নিয়ম একসাথে।" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "EducationalOrganization",
+        "name": "ongkosir.com",
+        "url": "https://ongkosir.com/",
+        "description": "Split-screen mathematics learning platform for Class 1–12, SSC, and HSC students, parents, and teachers in Bangla and English versions.",
+        "areaServed": "BD"
+      },
+      {
+        "@type": "WebSite",
+        "name": "ongkosir.com",
+        "url": "https://ongkosir.com/",
+        "inLanguage": ["bn", "en"]
+      }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    :root {
+      --brand-bg-start: #041562;
+      --brand-bg-end: #010726;
+    }
+
+    body[data-theme="black"] {
+      --brand-bg-start: #14161d;
+      --brand-bg-end: #050608;
+    }
+
+    body {
+      font-family: 'Inter', 'Hind Siliguri', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      scroll-behavior: smooth;
+    }
+
+    .brand-gradient {
+      background: radial-gradient(circle at 25% 20%, var(--brand-bg-start) 0%, var(--brand-bg-end) 85%);
+      transition: background 0.35s ease;
+    }
+
+    .math-font {
+      font-family: 'STIX Two Text', 'Times New Roman', serif;
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      line-height: 1.15;
+    }
+    .frac > span:first-child {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 5px 2px 5px;
+    }
+    .frac > span:last-child {
+      padding: 2px 5px 0 5px;
+    }
+
+    .sqrt-wrap {
+      display: inline-flex;
+      align-items: center;
+      vertical-align: middle;
+    }
+    .sqrt-radicand {
+      border-top: 1.5px solid currentColor;
+      padding-top: 2px;
+      padding-left: 3px;
+      padding-right: 4px;
+    }
+
+    .cancel-red {
+      position: relative;
+      display: inline-block;
+    }
+    .cancel-red::after {
+      content: "";
+      position: absolute;
+      left: -3px;
+      right: -3px;
+      top: 50%;
+      height: 2px;
+      background: #ef4444;
+      transform: rotate(-12deg);
+    }
+
+    .term-a { color: #fb923c; }
+    .term-b { color: #38bdf8; }
+
+    .copy-cursor {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background: #0f172a;
+      margin-left: 4px;
+      vertical-align: middle;
+      animation: blinkDot 0.9s infinite;
+    }
+
+    @keyframes blinkDot {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0.15; }
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .step-animate {
+      animation: fadeSlideUp 0.25s ease-out;
+    }
+  </style>
+</head>
+<body data-theme="blue" class="antialiased selection:bg-sky-200 selection:text-slate-900">
+
+  <!-- YouTube-Style Top Header Bar -->
+  <header class="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
+    <div class="mx-auto flex h-14 max-w-[1600px] items-center justify-between gap-3 px-3 sm:px-5">
+      <!-- Left: Menu Toggle + Brand -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <button type="button" id="btnToggleSidebar" aria-label="Toggle Sidebar" class="flex h-9 w-9 items-center justify-center rounded-full text-slate-700 hover:bg-slate-100 transition">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+        <a href="#top" class="flex items-center gap-2">
+          <div class="brand-gradient flex h-8 w-8 items-center justify-center rounded-xl text-white font-bold text-base shadow-sm">
+            অ
+          </div>
+          <div class="leading-tight">
+            <span class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900">ongkosir<span class="text-sky-600">.com</span></span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Center: YouTube-Style Search Bar -->
+      <div class="relative flex-1 max-w-xl hidden sm:block">
+        <form id="ytSearchForm" class="flex w-full overflow-hidden rounded-full border border-slate-300 bg-slate-50 focus-within:border-sky-600 focus-within:bg-white transition">
+          <input id="ytSearchInput" type="text" placeholder="অঙ্ক, অধ্যায় বা ক্লাস খুঁজুন (যেমন: 7.1, ভগ্নাংশ, matrix, sin)..." class="w-full bg-transparent px-4 py-1.5 text-xs sm:text-sm text-slate-900 focus:outline-none" autocomplete="off" />
+          <button type="submit" class="border-l border-slate-300 bg-slate-100 px-4 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-200 transition">
+            🔍
+          </button>
+        </form>
+        <div id="ytSearchResults" class="absolute left-0 right-0 top-11 z-50 hidden max-h-72 overflow-y-auto rounded-2xl border border-slate-200 bg-white p-2 shadow-xl"></div>
+      </div>
+
+      <!-- Right: Theme Switcher + Auth -->
+      <div class="flex items-center gap-2 shrink-0">
+        <div class="inline-flex rounded-full border border-slate-200 bg-slate-100 p-0.5 text-[11px] font-semibold">
+          <button type="button" id="btnThemeBlue" class="rounded-full bg-[#041562] px-2.5 py-1 text-white shadow-sm transition">
+            Blue
+          </button>
+          <button type="button" id="btnThemeBlack" class="rounded-full px-2.5 py-1 text-slate-600 hover:text-slate-900 transition">
+            Black
+          </button>
+        </div>
+
+        <div id="authHeaderArea" class="flex items-center gap-2">
+          <button type="button" id="btnOpenLogin" class="rounded-full bg-slate-900 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-slate-800 transition">
+            লগইন
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main YouTube App Shell: Left Sidebar + Right Content -->
+  <div id="top" class="mx-auto flex max-w-[1600px]">
+
+    <!-- YouTube-Style Left Sidebar -->
+    <aside id="ytSidebar" class="hidden lg:block w-60 shrink-0 border-r border-slate-200 bg-white min-h-[calc(100vh-3.5rem)] px-3 py-4">
+      <div class="space-y-1">
+        <div class="px-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">ন্যাভিগেশন</div>
+        <a href="#classroom" class="flex items-center gap-3 rounded-xl bg-sky-50 px-3 py-2 text-xs font-bold text-sky-900">
+          <span>▶</span> <span>চলমান লেকচার</span>
+        </a>
+        <a href="#curriculum" class="flex items-center gap-3 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition">
+          <span>📚</span> <span>সব কোর্স প্লেলিস্ট</span>
+        </a>
+        <a href="#for-whom" class="flex items-center gap-3 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition">
+          <span>👨‍👩‍👧</span> <span>কারা শিখবে</span>
+        </a>
+        <a href="#bkash-payment" class="flex items-center gap-3 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition">
+          <span>💳</span> <span>সাবস্ক্রিপশন (bKash)</span>
+        </a>
+      </div>
+
+      <div class="my-4 border-t border-slate-100"></div>
+
+      <div class="space-y-1">
+        <div class="px-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">ক্লাস চ্যানেল (Filter)</div>
+        <div id="sidebarClassFilters" class="space-y-1">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <div class="my-4 border-t border-slate-100"></div>
+
+      <!-- Mini Progress Card inside Sidebar -->
+      <div class="rounded-2xl border border-sky-200 bg-sky-50/70 p-3">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-sky-800">শেখার অগ্রগতি</div>
+        <div id="overallProgressText" class="mt-1 text-xs font-bold text-slate-900">0 of 4 Problems Completed (0%)</div>
+        <div class="mt-2 h-2 w-full overflow-hidden rounded-full bg-white border border-sky-200">
+          <div id="overallProgressBar" class="h-full rounded-full bg-emerald-500 transition-all duration-300" style="width: 0%;"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile Sidebar Drawer Overlay -->
+    <div id="mobileSidebarBackdrop" class="fixed inset-0 z-50 hidden bg-slate-950/50 backdrop-blur-xs lg:hidden">
+      <div class="h-full w-64 bg-white p-4 shadow-2xl overflow-y-auto">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+          <span class="text-base font-extrabold text-slate-900">ongkosir<span class="text-sky-600">.com</span></span>
+          <button type="button" id="btnCloseMobileSidebar" class="rounded-lg px-2 py-1 text-sm font-bold text-slate-500 hover:bg-slate-100">✕</button>
+        </div>
+        <div id="mobileSidebarLinks" class="mt-3 space-y-1">
+          <a href="#classroom" class="mobile-nav-link flex items-center gap-3 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 hover:bg-slate-100">▶ চলমান লেকচার</a>
+          <a href="#curriculum" class="mobile-nav-link flex items-center gap-3 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100">📚 সব কোর্স প্লেলিস্ট</a>
+          <a href="#for-whom" class="mobile-nav-link flex items-center gap-3 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100">👨‍👩‍👧 কারা শিখবে</a>
+          <a href="#bkash-payment" class="mobile-nav-link flex items-center gap-3 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100">💳 সাবস্ক্রিপশন (bKash)</a>
+        </div>
+        <div class="my-3 border-t border-slate-100"></div>
+        <div class="px-2 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">ক্লাস বেছে নিন</div>
+        <div id="mobileClassFilters" class="space-y-1"></div>
+      </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 min-w-0">
+
+      <!-- YouTube Watch Stage + Interactive Playlist Panel -->
+      <section id="classroom" class="mx-auto max-w-[1380px] px-3 py-5 sm:px-6">
+        <!-- Mobile Quick Search -->
+        <div class="mb-4 sm:hidden">
+          <form id="mobileSearchForm" class="flex overflow-hidden rounded-full border border-slate-300 bg-white">
+            <input id="mobileSearchInput" type="text" placeholder="অঙ্ক বা অধ্যায় খুঁজুন (যেমন: 7.1, ভগ্নাংশ)..." class="flex-1 px-4 py-2 text-xs focus:outline-none" />
+            <button type="submit" class="bg-slate-100 px-4 text-xs font-bold text-slate-700">🔍</button>
+          </form>
+        </div>
+
+        <div class="grid grid-cols-1 gap-5 xl:grid-cols-12 items-start">
+
+          <!-- LEFT 8 COLS: Interactive Split-Screen Player (YouTube Video Frame) -->
+          <div class="xl:col-span-8 space-y-3">
+            <div class="overflow-hidden rounded-2xl border border-slate-200 bg-slate-950 shadow-xl">
+              <!-- Player Top Bar -->
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-slate-900/90 px-4 py-2.5 text-white">
+                <div id="activeBreadcrumb" class="text-[11px] sm:text-xs font-semibold text-sky-200 truncate">
+                  Class 11–12 (HSC) &gt; উচ্চতর গণিত ২য় পত্র &gt; অধ্যায় ৭ &gt; অনুশীলনী ৭.১
+                </div>
+                <div class="inline-flex rounded-full border border-white/15 bg-white/10 p-0.5 text-[11px] font-semibold">
+                  <button type="button" id="btnLangBn" class="rounded-full bg-sky-600 px-2.5 py-1 text-white shadow-sm transition">
+                    বাংলা ভার্সন
+                  </button>
+                  <button type="button" id="btnLangEn" class="rounded-full px-2.5 py-1 text-slate-300 hover:text-white transition">
+                    English Version
+                  </button>
+                </div>
+              </div>
+
+              <!-- Split-Screen Canvas: Left Concept + Right Lineless White Copy -->
+              <div class="grid grid-cols-1 md:grid-cols-2">
+                <!-- LEFT: Concept & Logic -->
+                <div class="brand-gradient relative flex min-h-[340px] sm:min-h-[390px] flex-col justify-between p-4 sm:p-5 text-white">
+                  <div class="rounded-xl border border-white/25 bg-white/5 px-3.5 py-2.5">
+                    <div class="flex items-center justify-between text-[11px] font-medium text-sky-200/90">
+                      <span id="probPromptLabel">প্রমাণ কর যে</span>
+                      <span id="probConceptBadge" class="rounded bg-white/10 px-2 py-0.5 text-[10px] uppercase tracking-wider">Concept • বাংলা ভার্সন</span>
+                    </div>
+                    <div id="problemStatementBox" class="math-font mt-1 text-center text-sm sm:text-base text-white"></div>
+                  </div>
+
+                  <div id="leftConceptStage" class="my-5 flex flex-1 flex-col items-center justify-center text-center px-2"></div>
+
+                  <div class="flex justify-center">
+                    <div id="leftActionPill" class="rounded-full border border-white/25 bg-slate-900/80 px-4 py-1.5 text-xs sm:text-sm font-semibold text-white shadow-md backdrop-blur text-center">
+                      বামপক্ষ থেকে শুরু করি
+                    </div>
+                  </div>
+                </div>
+
+                <!-- RIGHT: Pure White Lineless Math Copy -->
+                <div class="flex min-h-[340px] sm:min-h-[390px] flex-col bg-white p-4 sm:p-5 text-slate-900 border-t md:border-t-0 md:border-l border-slate-200">
+                  <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">পরীক্ষার সাদা খাতা (Exam Copy)</span>
+                    <span id="stepCounterLabel" class="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-bold text-slate-700">Step 1 of 8</span>
+                  </div>
+                  <div id="rightCopyStage" class="math-font mt-3 flex-1 space-y-2.5 text-sm sm:text-base leading-relaxed text-slate-900 overflow-x-auto"></div>
+                </div>
+              </div>
+
+              <!-- YouTube-Style Player Bottom Controls & Interactive Scrubber -->
+              <div class="bg-slate-900 px-4 py-3 text-white border-t border-white/10">
+                <!-- Interactive Scrubber Progress Bar -->
+                <div class="h-1.5 w-full overflow-hidden rounded-full bg-slate-700">
+                  <div id="stepProgressBar" class="h-full rounded-full bg-sky-500 transition-all duration-300" style="width: 12%;"></div>
+                </div>
+
+                <!-- Interactive Step Dots (Jump to any step) -->
+                <div id="stepTimelineDots" class="mt-2.5 flex flex-wrap items-center gap-1.5">
+                  <!-- Populated by JS -->
+                </div>
+
+                <!-- Transport & Action Buttons -->
+                <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <button type="button" id="btnPlayPause" class="rounded-lg bg-sky-600 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-sky-500 transition">
+                      ▶ অটো প্লে
+                    </button>
+                    <button type="button" id="btnPrevStep" class="rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-200 hover:bg-slate-700 disabled:opacity-40 transition">
+                      ← আগের ধাপ
+                    </button>
+                    <button type="button" id="btnNextStep" class="rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-200 hover:bg-slate-700 disabled:opacity-40 transition">
+                      পরের ধাপ →
+                    </button>
+                    <button type="button" id="btnResetDemo" class="rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition">
+                      ↺ শুরু
+                    </button>
+                  </div>
+
+                  <div class="flex items-center gap-2">
+                    <button type="button" id="btnMarkComplete" class="rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-3 py-1.5 text-xs font-bold text-emerald-300 hover:bg-emerald-500/25 transition">
+                      ✓ সম্পন্ন হয়েছে
+                    </button>
+                    <button type="button" id="btnPrintCopy" class="rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-200 hover:bg-slate-700 transition">
+                      🖨 প্রিন্ট
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- YouTube Video Title & Teacher/Voiceover Note Card -->
+            <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
+              <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                <div>
+                  <h1 id="activeProblemTitle" class="text-base sm:text-xl font-extrabold text-slate-900">
+                    Prove: 2 tan⁻¹(√((a−b)/(a+b)) tan(θ/2)) = cos⁻¹((b+a cos θ)/(a+b cos θ))
+                  </h1>
+                  <p id="voiceoverHint" class="mt-1.5 text-xs sm:text-sm text-slate-600 italic"></p>
+                </div>
+                <div class="flex shrink-0 items-center gap-2">
+                  <button type="button" id="btnOpenBotFromWatch" class="rounded-full border border-sky-200 bg-sky-50 px-3.5 py-1.5 text-xs font-bold text-sky-800 hover:bg-sky-100 transition">
+                    💬 অন্য অঙ্ক খুঁজুন
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT 4 COLS: Interactive YouTube Playlist Queue -->
+          <div class="xl:col-span-4">
+            <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-md">
+              <!-- Playlist Header -->
+              <div class="brand-gradient p-4 text-white">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="rounded-full bg-white/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-sky-200">
+                    Interactive Course Playlist
+                  </span>
+                  <label class="flex items-center gap-1.5 text-[11px] font-semibold text-sky-100 cursor-pointer">
+                    <input id="chkAutoNext" type="checkbox" checked class="rounded border-white/30 accent-sky-400" />
+                    <span>Auto-Next</span>
+                  </label>
+                </div>
+                <h2 id="playlistHeaderTitle" class="mt-2 text-sm sm:text-base font-extrabold leading-snug">
+                  অধ্যায় ৭: বিপরীত ত্রিকোণমিতিক ফাংশন
+                </h2>
+                <div id="playlistHeaderMeta" class="mt-0.5 text-xs text-sky-200">
+                  Class 11–12 (HSC) • উচ্চতর গণিত ২য় পত্র
+                </div>
+
+                <!-- Quick Playlist Switcher (Class / Book) -->
+                <div class="mt-3 grid grid-cols-2 gap-2">
+                  <select id="playlistClassSelect" class="rounded-lg border border-white/20 bg-slate-900/70 px-2.5 py-1.5 text-xs font-semibold text-white focus:outline-none"></select>
+                  <select id="playlistBookSelect" class="rounded-lg border border-white/20 bg-slate-900/70 px-2.5 py-1.5 text-xs font-semibold text-white focus:outline-none"></select>
+                </div>
+              </div>
+
+              <!-- Playlist Queue Items -->
+              <div id="playlistQueueItems" class="max-h-[430px] divide-y divide-slate-100 overflow-y-auto p-2 space-y-1">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- YouTube-Style Course Playlists Library Grid -->
+      <section id="curriculum" class="border-y border-slate-200 bg-white py-10 sm:py-12">
+        <div class="mx-auto max-w-[1380px] px-3 sm:px-6">
+          <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-sky-700">কোর্স লাইব্রেরি (Playlists)</span>
+              <h2 class="mt-1 text-xl sm:text-2xl font-extrabold text-slate-900">
+                ক্লাস → বই → অধ্যায় → অনুশীলনী প্লেলিস্ট
+              </h2>
+              <p class="mt-1 text-xs sm:text-sm text-slate-600">
+                যেকোনো প্লেলিস্ট কার্ডে ক্লিক করলেই উপরের ইন্টারেক্টিভ প্লেয়ার ও প্লেলিস্ট কিউতে সেই অধ্যায়ের সব অঙ্ক চালু হয়ে যাবে।
+              </p>
+            </div>
+          </div>
+
+          <!-- Class Filter Chips -->
+          <div id="classTabsContainer" class="mt-5 flex flex-wrap gap-2" role="tablist"></div>
+
+          <!-- Playlist Cards Grid -->
+          <div id="playlistCardsGrid" class="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Role Benefits Section -->
+      <section id="for-whom" class="bg-slate-50 py-12 sm:py-14 border-b border-slate-200">
+        <div class="mx-auto max-w-[1380px] px-3 sm:px-6">
+          <div class="max-w-2xl">
+            <span class="text-xs font-bold uppercase tracking-wider text-sky-700">সবার জন্য সহজ গণিত</span>
+            <h2 class="mt-1 text-xl sm:text-2xl font-extrabold text-slate-900">
+              আপনার প্রয়োজন অনুযায়ী কীভাবে সাহায্য করবে ongkosir.com
+            </h2>
+          </div>
+
+          <div class="mt-5 flex flex-wrap gap-2" role="tablist">
+            <button type="button" data-aud="students" class="aud-tab rounded-full bg-slate-900 px-4 py-2 text-xs sm:text-sm font-bold text-white shadow-sm transition">
+              শিক্ষার্থী (Class 1–12)
+            </button>
+            <button type="button" data-aud="parents" class="aud-tab rounded-full border border-slate-200 bg-white px-4 py-2 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 transition">
+              অভিভাবক (Class 1–5)
+            </button>
+            <button type="button" data-aud="teachers" class="aud-tab rounded-full border border-slate-200 bg-white px-4 py-2 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 transition">
+              শিক্ষক (Classroom Guide)
+            </button>
+          </div>
+
+          <div id="audienceCard" class="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3"></div>
+        </div>
+      </section>
+
+      <!-- Subscription & bKash Payment Gateway -->
+      <section id="bkash-payment" class="mx-auto max-w-[1380px] px-3 py-12 sm:px-6 sm:py-14">
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:items-start">
+          <div>
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-pink-50 px-3 py-1 text-xs font-bold text-pink-700 border border-pink-200">
+              সাবস্ক্রিপশন • bKash Merchant
+            </span>
+            <h2 class="mt-3 text-xl sm:text-2xl font-extrabold text-slate-900">
+              পছন্দের প্ল্যান বেছে নিয়ে এনরোল করুন
+            </h2>
+            <p class="mt-2 text-xs sm:text-sm leading-relaxed text-slate-600">
+              অফিসিয়াল <strong>ongkosir.com</strong> bKash Merchant অ্যাকাউন্টে পেমেন্ট করুন। নিরাপত্তার জন্য কখনোই আপনার bKash PIN বা OTP এখানে লিখবেন না।
+            </p>
+
+            <!-- Billing Cycle Toggle -->
+            <div class="mt-4 inline-flex items-center rounded-xl border border-slate-200 bg-slate-100 p-1 text-xs font-bold">
+              <button type="button" id="btnBillMonthly" class="rounded-lg bg-white px-3 py-1.5 text-slate-900 shadow-xs transition">Monthly</button>
+              <button type="button" id="btnBillAnnual" class="rounded-lg px-3 py-1.5 text-slate-600 hover:text-slate-900 transition">Annual <span class="ml-1 rounded-full bg-emerald-100 px-1.5 py-0.5 text-[10px] text-emerald-800">Save 15%</span></button>
+            </div>
+
+            <!-- Plan Cards -->
+            <div class="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-3" id="planCards">
+              <button type="button" data-plan="Student Monthly" data-amount="250" class="plan-btn rounded-xl border-2 border-sky-600 bg-sky-50 p-3 text-left transition">
+                <div class="text-xs font-bold text-sky-800">Student Monthly</div>
+                <div class="mt-1 text-lg font-extrabold text-slate-900">৳250</div>
+                <div class="text-[11px] text-slate-600">All Math Chapters</div>
+              </button>
+              <button type="button" data-plan="Parent Class 1–5" data-amount="200" class="plan-btn rounded-xl border border-slate-200 bg-white p-3 text-left hover:border-slate-300 transition">
+                <div class="text-xs font-bold text-slate-700">Parent Class 1–5</div>
+                <div class="mt-1 text-lg font-extrabold text-slate-900">৳200</div>
+                <div class="text-[11px] text-slate-600">Home Mentoring</div>
+              </button>
+              <button type="button" data-plan="Yearly All Access" data-amount="1990" class="plan-btn rounded-xl border border-slate-200 bg-white p-3 text-left hover:border-slate-300 transition">
+                <div class="text-xs font-bold text-slate-700">Yearly All Access</div>
+                <div class="mt-1 text-lg font-extrabold text-slate-900">৳1,990</div>
+                <div class="text-[11px] text-slate-600">Students &amp; Teachers</div>
+              </button>
+            </div>
+
+            <!-- Gateway Tabs -->
+            <div class="mt-4 flex flex-wrap gap-2">
+              <button type="button" data-gw="bkash" class="gw-tab rounded-lg bg-pink-600 px-3.5 py-2 text-xs font-bold text-white shadow-sm transition">
+                bKash Merchant
+              </button>
+              <button type="button" data-gw="nagad" class="gw-tab rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50 transition">
+                Nagad (Soon)
+              </button>
+              <button type="button" data-gw="card" class="gw-tab rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50 transition">
+                Card / SSLCommerz (Soon)
+              </button>
+            </div>
+
+            <div id="gatewayDetailsBox" class="mt-4 rounded-2xl border-2 border-pink-200 bg-pink-50/50 p-5">
+              <div class="text-xs font-semibold uppercase tracking-wider text-pink-700">bKash Merchant Number</div>
+              <div class="mt-1.5 flex flex-wrap items-center justify-between gap-3">
+                <span id="bkashNumberText" class="text-2xl font-extrabold tracking-wide text-slate-900">01707553755</span>
+                <button type="button" id="btnCopyBkash" class="rounded-xl bg-pink-600 px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-pink-700 transition">
+                  Copy Number
+                </button>
+              </div>
+              <p id="copyBkashStatus" class="mt-2 text-xs font-semibold text-emerald-700 hidden">Copied 01707553755 to clipboard.</p>
+              <ol class="mt-4 space-y-1.5 text-xs sm:text-sm text-slate-700 list-decimal list-inside">
+                <li><strong>bKash App</strong> খুলে <strong>Make Payment (পেমেন্ট)</strong> চাপুন।</li>
+                <li>Merchant Number: <strong>01707553755</strong> এবং Amount: <strong id="selectedAmountText">৳250</strong> দিন।</li>
+                <li>পেমেন্ট কনফার্ম করে ডান পাশে <strong>TrxID</strong> সাবমিট করুন।</li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- Payment Verification Form -->
+          <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <h3 class="text-lg font-bold text-slate-900">পেমেন্ট ভেরিফাই ও প্ল্যান অ্যাক্টিভেট</h3>
+            <p class="mt-1 text-xs text-slate-500">
+              সিলেক্টেড প্ল্যান: <strong id="selectedPlanLabel" class="text-slate-800">Student Monthly (৳250)</strong>
+            </p>
+            <form id="bkashForm" class="mt-4 space-y-4" novalidate>
+              <div>
+                <label for="payerPhone" class="block text-xs font-semibold text-slate-700">আপনার মোবাইল নম্বর (BD)</label>
+                <input id="payerPhone" type="tel" maxlength="11" placeholder="01XXXXXXXXX" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-sky-600 focus:outline-none" required />
+              </div>
+              <div>
+                <label for="payerTrxId" class="block text-xs font-semibold text-slate-700">bKash Transaction ID (TrxID)</label>
+                <input id="payerTrxId" type="text" maxlength="20" placeholder="e.g. 9A7B6C5D4E" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm uppercase text-slate-900 focus:border-sky-600 focus:outline-none" required />
+              </div>
+              <div>
+                <label for="payerAudience" class="block text-xs font-semibold text-slate-700">আমি যুক্ত হচ্ছি</label>
+                <select id="payerAudience" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-sky-600 focus:outline-none">
+                  <option value="Student">শিক্ষার্থী (Class 1–12 / SSC / HSC)</option>
+                  <option value="Parent">অভিভাবক (Class 1–5)</option>
+                  <option value="Teacher">শিক্ষক (Classroom Guide)</option>
+                </select>
+              </div>
+              <button type="submit" class="w-full rounded-xl bg-slate-900 px-4 py-3 text-sm font-bold text-white hover:bg-slate-800 transition">
+                ভেরিফাই ও কনফার্ম করুন
+              </button>
+            </form>
+            <div id="bkashFormMessage" class="mt-4 hidden rounded-xl p-3.5 text-xs font-medium"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="brand-gradient text-white">
+        <div class="mx-auto flex max-w-[1380px] flex-col items-start justify-between gap-4 px-4 py-8 sm:flex-row sm:items-center sm:px-6">
+          <div>
+            <div class="text-base font-extrabold">ongkosir.com</div>
+            <p class="text-xs text-slate-300">কনসেপ্ট বামে, পরীক্ষার খাতা ডানে। শিক্ষার্থী, অভিভাবক ও শিক্ষকদের জন্য সহজ গণিত।</p>
+          </div>
+          <div class="text-xs text-slate-300">
+            বাংলা ও ইংরেজি ভার্সন • ইন্টারেক্টিভ প্লেলিস্ট ক্লাসরুম
+          </div>
+        </div>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- Login / Registration Modal -->
+  <div id="authModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs">
+    <div class="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl step-animate">
+      <div class="flex items-center justify-between">
+        <h3 id="authModalTitle" class="text-lg font-extrabold text-slate-900">অ্যাকাউন্টে লগইন করুন</h3>
+        <button type="button" id="btnCloseAuthModal" class="rounded-lg px-2 py-1 text-sm font-bold text-slate-500 hover:bg-slate-100">✕</button>
+      </div>
+      <p class="mt-1 text-xs text-slate-500">
+        আপনার ইউজার আইডি বা মোবাইল নম্বর এবং পাসওয়ার্ড দিয়ে প্রবেশ করুন।
+      </p>
+
+      <div class="mt-4 flex rounded-lg bg-slate-100 p-1 text-xs font-semibold">
+        <button type="button" id="tabLoginMode" class="flex-1 rounded-md bg-white py-1.5 text-slate-900 shadow-xs transition">Login</button>
+        <button type="button" id="tabRegisterMode" class="flex-1 rounded-md py-1.5 text-slate-600 transition">New Account</button>
+      </div>
+
+      <form id="authForm" class="mt-4 space-y-3.5" novalidate>
+        <div>
+          <label for="authUserId" class="block text-xs font-semibold text-slate-700">User ID or Mobile Number</label>
+          <input id="authUserId" type="text" placeholder="e.g. student01 or 017XXXXXXXX" class="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-sky-600 focus:outline-none" required />
+        </div>
+        <div>
+          <label for="authPassword" class="block text-xs font-semibold text-slate-700">Password</label>
+          <input id="authPassword" type="password" placeholder="Minimum 4 characters" class="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-sky-600 focus:outline-none" required />
+        </div>
+        <div id="authRoleWrapper" class="hidden">
+          <label for="authRole" class="block text-xs font-semibold text-slate-700">Role</label>
+          <select id="authRole" class="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-sky-600 focus:outline-none">
+            <option value="Student">Student</option>
+            <option value="Parent">Parent</option>
+            <option value="Teacher">Teacher</option>
+          </select>
+        </div>
+        <button type="submit" id="btnAuthSubmit" class="w-full rounded-xl bg-slate-900 py-2.5 text-sm font-bold text-white hover:bg-slate-800 transition">
+          Sign In
+        </button>
+        <button type="button" id="btnDemoLogin" class="w-full rounded-xl border border-slate-300 bg-slate-50 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition">
+          গেস্ট স্টুডেন্ট হিসেবে দেখুন (student01)
+        </button>
+      </form>
+      <div id="authFeedback" class="mt-3 hidden rounded-xl p-3 text-xs font-medium"></div>
+    </div>
+  </div>
+
+  <!-- Floating Math Finder Chatbot -->
+  <div class="fixed bottom-5 right-5 z-50 flex flex-col items-end">
+    <div id="chatbotWindow" class="mb-3 hidden w-[340px] sm:w-[370px] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl step-animate">
+      <div class="brand-gradient flex items-center justify-between px-4 py-3 text-white">
+        <div>
+          <div class="text-sm font-bold">OngkoSir Math Bot</div>
+          <div class="text-[11px] text-sky-200">যেকোনো অঙ্ক বা অধ্যায় লিখে সরাসরি ঢুকে পড়ুন</div>
+        </div>
+        <button type="button" id="btnCloseChatbot" class="rounded-lg px-2 py-1 text-xs font-bold text-white/80 hover:bg-white/10">✕</button>
+      </div>
+
+      <div id="chatMessages" class="h-72 space-y-3 overflow-y-auto bg-slate-50 p-3.5 text-xs"></div>
+
+      <div class="border-t border-slate-200 bg-white px-3 py-2">
+        <div class="mb-2 flex flex-wrap gap-1.5">
+          <button type="button" data-q="tan" class="bot-chip rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:bg-sky-100 hover:text-sky-800 transition">2 tan⁻¹ x</button>
+          <button type="button" data-q="ভগ্নাংশ" class="bot-chip rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:bg-sky-100 hover:text-sky-800 transition">Class 5 ভগ্নাংশ</button>
+          <button type="button" data-q="sin" class="bot-chip rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:bg-sky-100 hover:text-sky-800 transition">SSC Trig (9.1)</button>
+        </div>
+        <form id="chatForm" class="flex gap-2">
+          <input id="chatInput" type="text" placeholder="অঙ্ক বা অধ্যায় লিখুন (যেমন: 7.1, ভগ্নাংশ, sin)..." class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-xs focus:border-sky-600 focus:outline-none" />
+          <button type="submit" class="rounded-xl bg-slate-900 px-3.5 py-2 text-xs font-bold text-white hover:bg-slate-800 transition">Send</button>
+        </form>
+      </div>
+    </div>
+
+    <button type="button" id="btnToggleChatbot" class="brand-gradient flex items-center gap-2 rounded-full px-5 py-3 text-sm font-bold text-white shadow-xl border border-white/20 hover:scale-[1.02] transition">
+      <span>💬 অঙ্ক খুঁজুন</span>
+    </button>
+  </div>
+
+  <script>
+    // --- 1. Brand Theme Toggle ---
+    const btnThemeBlue = document.getElementById('btnThemeBlue');
+    const btnThemeBlack = document.getElementById('btnThemeBlack');
+
+    function setBrandTheme(theme) {
+      document.body.setAttribute('data-theme', theme);
+      if (theme === 'blue') {
+        btnThemeBlue.className = 'rounded-full bg-[#041562] px-2.5 py-1 text-white shadow-sm transition';
+        btnThemeBlack.className = 'rounded-full px-2.5 py-1 text-slate-600 hover:text-slate-900 transition';
+      } else {
+        btnThemeBlack.className = 'rounded-full bg-slate-900 px-2.5 py-1 text-white shadow-sm transition';
+        btnThemeBlue.className = 'rounded-full px-2.5 py-1 text-slate-600 hover:text-slate-900 transition';
+      }
+    }
+    btnThemeBlue.addEventListener('click', () => setBrandTheme('blue'));
+    btnThemeBlack.addEventListener('click', () => setBrandTheme('black'));
+
+    // --- 2. Sidebar Toggle (Desktop Collapse + Mobile Drawer) ---
+    const ytSidebar = document.getElementById('ytSidebar');
+    const mobileSidebarBackdrop = document.getElementById('mobileSidebarBackdrop');
+    document.getElementById('btnToggleSidebar').addEventListener('click', () => {
+      if (window.innerWidth >= 1024) {
+        ytSidebar.classList.toggle('lg:block');
+      } else {
+        mobileSidebarBackdrop.classList.toggle('hidden');
+      }
+    });
+    document.getElementById('btnCloseMobileSidebar').addEventListener('click', () => {
+      mobileSidebarBackdrop.classList.add('hidden');
+    });
+    mobileSidebarBackdrop.addEventListener('click', (e) => {
+      if (e.target === mobileSidebarBackdrop) mobileSidebarBackdrop.classList.add('hidden');
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => mobileSidebarBackdrop.classList.add('hidden'));
+    });
+
+    // --- 3. Curriculum & Playlist Database (Class -> Book -> Chapter -> Exercise -> Problems) ---
+    const curriculumData = [
+      {
+        id: 'hsc',
+        label: 'Class 11–12 (HSC)',
+        books: [
+          {
+            id: 'hsc-hm2',
+            title: 'উচ্চতর গণিত ২য় পত্র (Higher Math 2nd Paper)',
+            chapters: [
+              {
+                id: 'hsc-ch7',
+                title: 'অধ্যায় ৭: বিপরীত ত্রিকোণমিতিক ফাংশন (Ch 7: Inverse Trig)',
+                exercises: [
+                  {
+                    id: 'ex-7-1',
+                    title: 'অনুশীলনী ৭.১ (Exercise 7.1)',
+                    problems: [
+                      {
+                        id: 'p-tan-cos',
+                        title: 'Prove: 2 tan⁻¹(√((a−b)/(a+b)) tan(θ/2)) = cos⁻¹((b+a cos θ)/(a+b cos θ))',
+                        keywords: ['tan', 'cos', '7.1', 'hsc', 'inverse', 'ত্রিকোণমিতি', 'প্রমাণ', '2 tan'],
+                        promptBn: 'প্রমাণ কর যে',
+                        promptEn: 'Prove that',
+                        statementHtml: `
+                          2 tan<sup>−1</sup>
+                          <span class="inline-flex items-center align-middle">
+                            (<span class="sqrt-wrap">√<span class="sqrt-radicand"><span class="frac"><span>a − b</span><span>a + b</span></span></span></span>&nbsp;tan <span class="frac"><span>θ</span><span>2</span></span>)
+                          </span>
+                          = cos<sup>−1</sup>
+                          <span class="inline-flex items-center align-middle">
+                            (<span class="frac"><span>b + a cos θ</span><span>a + b cos θ</span></span>)
+                          </span>
+                        `,
+                        steps: [
+                          {
+                            pillBn: 'বামপক্ষ থেকে শুরু করি ও আদর্শ সূত্রটি মনে করি',
+                            pillEn: 'Start from L.H.S. & recall standard formula',
+                            voiceBn: 'বামপক্ষ থেকে শুরু করব — আমরা জানি 2 tan⁻¹ x এর সূত্র...',
+                            voiceEn: 'Starting from the left-hand side — we know the standard formula for 2 tan⁻¹ x...',
+                            leftHtml: `<div class="step-animate space-y-4"><div class="text-xl sm:text-2xl math-font">2 tan<sup>−1</sup> x = cos<sup>−1</sup> [<span class="frac"><span>1 − x<sup>2</sup></span><span>1 + x<sup>2</sup></span></span>]</div><div class="text-sm sm:text-base text-sky-200 math-font">where &nbsp; x = <span class="sqrt-wrap">√<span class="sqrt-radicand"><span class="frac"><span>a − b</span><span>a + b</span></span></span></span> tan <span class="frac"><span>θ</span><span>2</span></span></div></div>`,
+                            copyLines: [`L.H.S. = 2 tan<sup>−1</sup> (<span class="sqrt-wrap">√<span class="sqrt-radicand"><span class="frac"><span>a − b</span><span>a + b</span></span></span></span> tan <span class="frac"><span>θ</span><span>2</span></span>)`]
+                          },
+                          {
+                            pillBn: 'উভয় পাশে বর্গ করে x² বের করি',
+                            pillEn: 'Square both sides to find x²',
+                            voiceBn: 'উভয় পাশে স্কয়ার করলে পাই x² = (a − b)/(a + b) tan²(θ/2)',
+                            voiceEn: 'Squaring both sides gives x² = (a − b)/(a + b) tan²(θ/2).',
+                            leftHtml: `<div class="step-animate space-y-3"><div class="text-base sm:text-lg text-sky-200 math-font">x = <span class="sqrt-wrap">√<span class="sqrt-radicand"><span class="frac"><span>a − b</span><span>a + b</span></span></span></span> tan <span class="frac"><span>θ</span><span>2</span></span></div><div class="text-xl sm:text-2xl math-font text-white">∴ x<sup>2</sup> = <span class="frac"><span>a − b</span><span>a + b</span></span> tan<sup>2</sup> <span class="frac"><span>θ</span><span>2</span></span></div></div>`,
+                            copyLines: [`L.H.S. = 2 tan<sup>−1</sup> (<span class="sqrt-wrap">√<span class="sqrt-radicand"><span class="frac"><span>a − b</span><span>a + b</span></span></span></span> tan <span class="frac"><span>θ</span><span>2</span></span>)`]
+                          },
+                          {
+                            pillBn: 'সূত্রে x² এর মান বসাই',
+                            pillEn: 'Put the value of x² in',
+                            voiceBn: 'এবার x² এর জায়গায় এই মানটা বসাই।',
+                            voiceEn: 'Now substitute this value of x² into the formula.',
+                            leftHtml: `<div class="step-animate text-lg sm:text-xl math-font">cos<sup>−1</sup> [<span class="frac"><span>1 − <span class="frac"><span>a − b</span><span>a + b</span></span> tan<sup>2</sup> <span class="frac"><span>θ</span><span>2</span></span></span><span>1 + <span class="frac"><span>a − b</span><span>a + b</span></span> tan<sup>2</sup> <span class="frac"><span>θ</span><span>2</span></span></span></span>]</div>`,
+                            copyLines: [
+                              `L.H.S. = 2 tan<sup>−1</sup> (<span class="sqrt-wrap">√<span class="sqrt-radicand"><span class="frac"><span>a − b</span><span>a + b</span></span></span></span> tan <span class="frac"><span>θ</span><span>2</span></span>)`,
+                              `= cos<sup>−1</sup> [<span class="frac"><span>1 − <span class="frac"><span>a − b</span><span>a + b</span></span> tan<sup>2</sup> <span class="frac"><span>θ</span><span>2</span></span></span><span>1 + <span class="frac"><span>a − b</span><span>a + b</span></span> tan<sup>2</sup> <span class="frac"><span>θ</span><span>2</span></span></span></span>]`
+                            ]
+                          },
+                          {
+                            pillBn: '1 = (a+b)/(a+b) লিখে লব ও হরে লসাগু করি',
+                            pillEn: 'Write 1 as (a+b)/(a+b) & take LCM',
+                            voiceBn: 'লব ও হরে (a+b) দিয়ে LCM করি।',
+                            voiceEn: 'Write 1 as (a+b)/(a+b), take the LCM, and cancel (a+b).',
+                            leftHtml: `<div class="step-animate space-y-4"><div class="text-base text-sky-200 math-font">1 = <span class="frac"><span>a + b</span><span>a + b</span></span></div><div class="text-base sm:text-lg math-font">cos<sup>−1</sup> [<span class="frac"><span><span class="frac"><span>(a + b) − (a − b) tan<sup>2</sup>(θ/2)</span><span><span class="cancel-red">(a + b)</span></span></span></span><span><span class="frac"><span>(a + b) + (a − b) tan<sup>2</sup>(θ/2)</span><span><span class="cancel-red">(a + b)</span></span></span></span></span>]</div></div>`,
+                            copyLines: [
+                              `L.H.S. = 2 tan<sup>−1</sup> (<span class="sqrt-wrap">√<span class="sqrt-radicand"><span class="frac"><span>a − b</span><span>a + b</span></span></span></span> tan <span class="frac"><span>θ</span><span>2</span></span>)`,
+                              `= cos<sup>−1</sup> [<span class="frac"><span>1 − <span class="frac"><span>a − b</span><span>a + b</span></span> tan<sup>2</sup> <span class="frac"><span>θ</span><span>2</span></span></span><span>1 + <span class="frac"><span>a − b</span><span>a + b</span></span> tan<sup>2</sup> <span class="frac"><span>θ</span><span>2</span></span></span></span>]`,
+                              `= cos<sup>−1</sup> [<span class="frac"><span>(a + b) − (a − b) tan<sup>2</sup>(θ/2)</span><span>(a + b) + (a − b) tan<sup>2</sup>(θ/2)</span></span>]`
+                            ]
+                          },
+                          {
+                            pillBn: 'ব্র্যাকেট খুলে a ও b আলাদা করি',
+                            pillEn: 'Open brackets & group a and b',
+                            voiceBn: 'ব্র্যাকেট খুলে a আর b আলাদা করি।',
+                            voiceEn: 'Open the brackets and group the a and b terms separately.',
+                            leftHtml: `<div class="step-animate space-y-3 math-font text-base sm:text-lg"><div>Top: <span class="term-a">a(1 − tan<sup>2</sup>(θ/2))</span> + <span class="term-b">b(1 + tan<sup>2</sup>(θ/2))</span></div><div>Bottom: <span class="term-a">a(1 + tan<sup>2</sup>(θ/2))</span> + <span class="term-b">b(1 − tan<sup>2</sup>(θ/2))</span></div></div>`,
+                            copyLines: [
+                              `L.H.S. = 2 tan<sup>−1</sup> (<span class="sqrt-wrap">√<span class="sqrt-radicand"><span class="frac"><span>a − b</span><span>a + b</span></span></span></span> tan <span class="frac"><span>θ</span><span>2</span></span>)`,
+                              `= cos<sup>−1</sup> [<span class="frac"><span>(a + b) − (a − b) tan<sup>2</sup>(θ/2)</span><span>(a + b) + (a − b) tan<sup>2</sup>(θ/2)</span></span>]`,
+                              `= cos<sup>−1</sup> [<span class="frac"><span>a(1 − tan<sup>2</sup>(θ/2)) + b(1 + tan<sup>2</sup>(θ/2))</span><span>a(1 + tan<sup>2</sup>(θ/2)) + b(1 − tan<sup>2</sup>(θ/2))</span></span>]`
+                            ]
+                          },
+                          {
+                            pillBn: 'লব ও হরকে (1 + tan²(θ/2)) দিয়ে ভাগ করি',
+                            pillEn: 'Divide top and bottom by (1 + tan²(θ/2))',
+                            voiceBn: 'লব ও হরকে (1 + tan²(θ/2)) দিয়ে ভাগ করি।',
+                            voiceEn: 'Divide numerator and denominator by (1 + tan²(θ/2)).',
+                            leftHtml: `<div class="step-animate math-font text-sm sm:text-base">cos<sup>−1</sup> [<span class="frac"><span>a · <span class="frac"><span>1 − tan<sup>2</sup>(θ/2)</span><span>1 + tan<sup>2</sup>(θ/2)</span></span> + b · <span class="cancel-red"><span class="frac"><span>1 + tan<sup>2</sup>(θ/2)</span><span>1 + tan<sup>2</sup>(θ/2)</span></span></span></span><span>a · <span class="cancel-red"><span class="frac"><span>1 + tan<sup>2</sup>(θ/2)</span><span>1 + tan<sup>2</sup>(θ/2)</span></span></span> + b · <span class="frac"><span>1 − tan<sup>2</sup>(θ/2)</span><span>1 + tan<sup>2</sup>(θ/2)</span></span></span></span>]</div>`,
+                            copyLines: [
+                              `L.H.S. = 2 tan<sup>−1</sup> (<span class="sqrt-wrap">√<span class="sqrt-radicand"><span class="frac"><span>a − b</span><span>a + b</span></span></span></span> tan <span class="frac"><span>θ</span><span>2</span></span>)`,
+                              `= cos<sup>−1</sup> [<span class="frac"><span>a(1 − tan<sup>2</sup>(θ/2)) + b(1 + tan<sup>2</sup>(θ/2))</span><span>a(1 + tan<sup>2</sup>(θ/2)) + b(1 − tan<sup>2</sup>(θ/2))</span></span>]`,
+                              `= cos<sup>−1</sup> [<span class="frac"><span>a · <span class="frac"><span>1 − tan<sup>2</sup>(θ/2)</span><span>1 + tan<sup>2</sup>(θ/2)</span></span> + b</span><span>a + b · <span class="frac"><span>1 − tan<sup>2</sup>(θ/2)</span><span>1 + tan<sup>2</sup>(θ/2)</span></span></span></span>]`
+                            ]
+                          },
+                          {
+                            pillBn: 'এই ভগ্নাংশটির মানই হলো cos θ',
+                            pillEn: 'That fraction is cos θ',
+                            voiceBn: 'আমরা জানি cos θ = (1 − tan²(θ/2)) / (1 + tan²(θ/2))',
+                            voiceEn: 'We know (1 − tan²(θ/2)) / (1 + tan²(θ/2)) equals cos θ.',
+                            leftHtml: `<div class="step-animate space-y-4"><div class="inline-block rounded-xl border border-sky-300/40 bg-white/10 px-4 py-2.5 math-font text-base sm:text-lg">We know &nbsp; cos θ = <span class="frac"><span>1 − tan<sup>2</sup>(θ/2)</span><span>1 + tan<sup>2</sup>(θ/2)</span></span></div><div class="math-font text-lg sm:text-xl">cos<sup>−1</sup> [<span class="frac"><span>a cos θ + b</span><span>a + b cos θ</span></span>]</div></div>`,
+                            copyLines: [
+                              `L.H.S. = 2 tan<sup>−1</sup> (<span class="sqrt-wrap">√<span class="sqrt-radicand"><span class="frac"><span>a − b</span><span>a + b</span></span></span></span> tan <span class="frac"><span>θ</span><span>2</span></span>)`,
+                              `= cos<sup>−1</sup> [<span class="frac"><span>a · <span class="frac"><span>1 − tan<sup>2</sup>(θ/2)</span><span>1 + tan<sup>2</sup>(θ/2)</span></span> + b</span><span>a + b · <span class="frac"><span>1 − tan<sup>2</sup>(θ/2)</span><span>1 + tan<sup>2</sup>(θ/2)</span></span></span></span>]`,
+                              `∴ cos θ = <span class="frac"><span>1 − tan<sup>2</sup>(θ/2)</span><span>1 + tan<sup>2</sup>(θ/2)</span></span>`,
+                              `= cos<sup>−1</sup> [<span class="frac"><span>a cos θ + b</span><span>a + b cos θ</span></span>]`
+                            ]
+                          },
+                          {
+                            pillBn: 'লবে b আগে লিখি → বামপক্ষ = ডানপক্ষ (প্রমাণিত)',
+                            pillEn: 'Put b first → L.H.S. = R.H.S., Proved!',
+                            voiceBn: 'লবে b কে আগে লিখি — এটাই ডানপক্ষ। প্রমাণিত!',
+                            voiceEn: 'Place b first in the numerator — that matches R.H.S. Proved!',
+                            leftHtml: `<div class="step-animate space-y-3"><div class="math-font text-xl sm:text-2xl">cos<sup>−1</sup> [<span class="frac"><span>b + a cos θ</span><span>a + b cos θ</span></span>]</div><div class="text-base font-bold text-emerald-300">L.H.S. = R.H.S.</div><div class="text-3xl font-extrabold text-white">Proved ✓</div></div>`,
+                            copyLines: [
+                              `L.H.S. = 2 tan<sup>−1</sup> (<span class="sqrt-wrap">√<span class="sqrt-radicand"><span class="frac"><span>a − b</span><span>a + b</span></span></span></span> tan <span class="frac"><span>θ</span><span>2</span></span>)`,
+                              `= cos<sup>−1</sup> [<span class="frac"><span>a · <span class="frac"><span>1 − tan<sup>2</sup>(θ/2)</span><span>1 + tan<sup>2</sup>(θ/2)</span></span> + b</span><span>a + b · <span class="frac"><span>1 − tan<sup>2</sup>(θ/2)</span><span>1 + tan<sup>2</sup>(θ/2)</span></span></span></span>]`,
+                              `∴ cos θ = <span class="frac"><span>1 − tan<sup>2</sup>(θ/2)</span><span>1 + tan<sup>2</sup>(θ/2)</span></span>`,
+                              `= cos<sup>−1</sup> [<span class="frac"><span>a cos θ + b</span><span>a + b cos θ</span></span>]`,
+                              `= cos<sup>−1</sup> [<span class="frac"><span>b + a cos θ</span><span>a + b cos θ</span></span>] = R.H.S. &nbsp; ∴ <span class="rounded-full border border-slate-900 px-2.5 py-0.5 font-semibold">Proved</span>`
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'hsc-hm1',
+            title: 'উচ্চতর গণিত ১ম পত্র (Higher Math 1st Paper)',
+            chapters: [
+              {
+                id: 'hsc-ch1',
+                title: 'অধ্যায় ১: ম্যাট্রিক্স ও নির্ণায়ক (Matrices)',
+                exercises: [
+                  {
+                    id: 'ex-1-1',
+                    title: 'অনুশীলনী ১.১ (Exercise 1.1)',
+                    problems: [
+                      {
+                        id: 'p-matrix-det',
+                        title: 'Find Determinant of 2×2 Matrix A = [[4, 3], [2, 5]]',
+                        keywords: ['matrix', 'determinant', '1.1', 'ম্যাট্রিক্স', 'নির্ণায়ক'],
+                        promptBn: 'নির্ণায়কের মান বের কর',
+                        promptEn: 'Find the determinant',
+                        statementHtml: `If A = [ 4 &nbsp; 3 ; 2 &nbsp; 5 ], find |A|`,
+                        steps: [
+                          {
+                            pillBn: 'প্রধান কর্ণ ও গৌণ কর্ণ চিহ্নিত করি',
+                            pillEn: 'Identify main diagonal & secondary diagonal',
+                            voiceBn: 'প্রধান কর্ণ (4 × 5) থেকে গৌণ কর্ণ (3 × 2) বিয়োগ করতে হবে।',
+                            voiceEn: 'Subtract the secondary diagonal product (3 × 2) from the main diagonal product (4 × 5).',
+                            leftHtml: `<div class="step-animate text-xl math-font"><span class="term-a">(4 × 5)</span> − <span class="term-b">(3 × 2)</span></div>`,
+                            copyLines: [`Given, A = [ 4 &nbsp; 3 ; 2 &nbsp; 5 ]`, `∴ |A| = (4 × 5) − (3 × 2)`]
+                          },
+                          {
+                            pillBn: 'গুণ ও বিয়োগ করে চূড়ান্ত উত্তর লিখি',
+                            pillEn: 'Multiply and subtract for final answer',
+                            voiceBn: '20 থেকে 6 বিয়োগ করলে উত্তর 14।',
+                            voiceEn: '20 minus 6 gives 14.',
+                            leftHtml: `<div class="step-animate text-2xl font-bold math-font">20 − 6 = <span class="text-emerald-300">14</span></div>`,
+                            copyLines: [`Given, A = [ 4 &nbsp; 3 ; 2 &nbsp; 5 ]`, `∴ |A| = (4 × 5) − (3 × 2)`, `= 20 − 6`, `= 14 &nbsp; (Ans.)`]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'ssc',
+        label: 'Class 9–10 (SSC)',
+        books: [
+          {
+            id: 'ssc-gm',
+            title: 'সাধারণ গণিত (General Math)',
+            chapters: [
+              {
+                id: 'ssc-ch9',
+                title: 'অধ্যায় ৯: ত্রিকোণমিতিক অনুপাত (Ch 9: Trigonometry)',
+                exercises: [
+                  {
+                    id: 'ex-9-1',
+                    title: 'অনুশীলনী ৯.১ (Exercise 9.1)',
+                    problems: [
+                      {
+                        id: 'p-ssc-sin',
+                        title: 'Prove: 1/(1+sin²A) + 1/(1+cosec²A) = 1',
+                        keywords: ['sin', 'cosec', '9.1', 'ssc', 'ত্রিকোণমিতি'],
+                        promptBn: 'প্রমাণ কর যে',
+                        promptEn: 'Prove that',
+                        statementHtml: `<span class="frac"><span>1</span><span>1 + sin<sup>2</sup>A</span></span> + <span class="frac"><span>1</span><span>1 + cosec<sup>2</sup>A</span></span> = 1`,
+                        steps: [
+                          {
+                            pillBn: 'cosec²A কে 1/sin²A তে পরিবর্তন করি',
+                            pillEn: 'Convert cosec²A into 1/sin²A',
+                            voiceBn: 'আমরা জানি cosec A = 1 / sin A, তাই cosec²A কে 1 / sin²A লিখব।',
+                            voiceEn: 'We know cosec A = 1 / sin A, so rewrite cosec²A as 1 / sin²A.',
+                            leftHtml: `<div class="step-animate space-y-2 math-font text-lg"><div>cosec<sup>2</sup>A = <span class="frac"><span>1</span><span>sin<sup>2</sup>A</span></span></div></div>`,
+                            copyLines: [`L.H.S. = <span class="frac"><span>1</span><span>1 + sin<sup>2</sup>A</span></span> + <span class="frac"><span>1</span><span>1 + cosec<sup>2</sup>A</span></span>`]
+                          },
+                          {
+                            pillBn: 'লসাগু করে হর সমান করি',
+                            pillEn: 'Take LCM to match denominators',
+                            voiceBn: 'লসাগু করলে দ্বিতীয় ভগ্নাংশের sin²A উপরে চলে যাবে।',
+                            voiceEn: 'Taking LCM flips sin²A to the numerator of the second term.',
+                            leftHtml: `<div class="step-animate math-font text-lg"><span class="frac"><span>1</span><span>1 + sin<sup>2</sup>A</span></span> + <span class="frac"><span>sin<sup>2</sup>A</span><span>sin<sup>2</sup>A + 1</span></span></div>`,
+                            copyLines: [
+                              `L.H.S. = <span class="frac"><span>1</span><span>1 + sin<sup>2</sup>A</span></span> + <span class="frac"><span>1</span><span>1 + cosec<sup>2</sup>A</span></span>`,
+                              `= <span class="frac"><span>1</span><span>1 + sin<sup>2</sup>A</span></span> + <span class="frac"><span>sin<sup>2</sup>A</span><span>1 + sin<sup>2</sup>A</span></span>`
+                            ]
+                          },
+                          {
+                            pillBn: 'লব ও হর সমান, তাই কাটাকাটি করে 1 (প্রমাণিত)',
+                            pillEn: 'Numerator equals denominator → 1 (Proved)',
+                            voiceBn: 'লব আর হর সমান হওয়ায় কাটা গিয়ে ১ থাকে। প্রমাণিত!',
+                            voiceEn: 'Numerator and denominator cancel out to 1. Proved!',
+                            leftHtml: `<div class="step-animate text-2xl font-bold text-emerald-300 math-font"><span class="frac"><span>1 + sin<sup>2</sup>A</span><span>1 + sin<sup>2</sup>A</span></span> = 1 ✓</div>`,
+                            copyLines: [
+                              `L.H.S. = <span class="frac"><span>1</span><span>1 + sin<sup>2</sup>A</span></span> + <span class="frac"><span>1</span><span>1 + cosec<sup>2</sup>A</span></span>`,
+                              `= <span class="frac"><span>1</span><span>1 + sin<sup>2</sup>A</span></span> + <span class="frac"><span>sin<sup>2</sup>A</span><span>1 + sin<sup>2</sup>A</span></span>`,
+                              `= <span class="frac"><span>1 + sin<sup>2</sup>A</span><span>1 + sin<sup>2</sup>A</span></span> = 1 = R.H.S. &nbsp; ∴ <span class="rounded-full border border-slate-900 px-2 py-0.5 font-semibold">Proved</span>`
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'c1to5',
+        label: 'Class 1–5 (Parents & Kids)',
+        books: [
+          {
+            id: 'c5-math',
+            title: 'প্রাথমিক গণিত — ৫ম শ্রেণি (Class 5 Math)',
+            chapters: [
+              {
+                id: 'c5-ch6',
+                title: 'অধ্যায় ৬: ভগ্নাংশ (Ch 6: Fractions)',
+                exercises: [
+                  {
+                    id: 'ex-6-a',
+                    title: 'অনুশীলনী ৬(ক) — ভগ্নাংশের যোগ',
+                    problems: [
+                      {
+                        id: 'p-c5-frac',
+                        title: 'Add Fractions: 1/2 + 1/3 (For Parents & Kids)',
+                        keywords: ['ভগ্নাংশ', 'fraction', 'class 5', 'parent', 'যোগ', '1/2', '6'],
+                        promptBn: 'যোগ কর (অভিভাবক ও শিক্ষার্থীদের জন্য)',
+                        promptEn: 'Add the fractions',
+                        statementHtml: `<span class="frac"><span>1</span><span>2</span></span> + <span class="frac"><span>1</span><span>3</span></span> = ?`,
+                        steps: [
+                          {
+                            pillBn: 'হর ২ ও ৩ এর লসাগু (৬) বের করি',
+                            pillEn: 'Find LCM of denominators 2 and 3 (= 6)',
+                            voiceBn: 'মা/বাবা বাচ্চাকে বোঝাবেন: নিচের সংখ্যা ২ ও ৩ সমান না, তাই লসাগু ৬ নিতে হবে।',
+                            voiceEn: 'Explain simply: 2 and 3 are different denominators, so their common base (LCM) is 6.',
+                            leftHtml: `<div class="step-animate space-y-2 text-lg math-font"><div>LCM of <span class="term-a">2</span> and <span class="term-b">3</span> = <span class="text-emerald-300 font-bold">6</span></div></div>`,
+                            copyLines: [`<span class="frac"><span>1</span><span>2</span></span> + <span class="frac"><span>1</span><span>3</span></span>`]
+                          },
+                          {
+                            pillBn: 'উভয় ভগ্নাংশের নিচে ৬ বানাই',
+                            pillEn: 'Convert both fractions to denominator 6',
+                            voiceBn: '১/২ কে ৩ দিয়ে গুণ করলে ৩/৬, আর ১/৩ কে ২ দিয়ে গুণ করলে ২/৬ হয়।',
+                            voiceEn: '1/2 becomes 3/6 and 1/3 becomes 2/6.',
+                            leftHtml: `<div class="step-animate text-lg math-font"><span class="frac"><span>1 × 3</span><span>2 × 3</span></span> + <span class="frac"><span>1 × 2</span><span>3 × 2</span></span> = <span class="frac"><span>3</span><span>6</span></span> + <span class="frac"><span>2</span><span>6</span></span></div>`,
+                            copyLines: [
+                              `<span class="frac"><span>1</span><span>2</span></span> + <span class="frac"><span>1</span><span>3</span></span>`,
+                              `= <span class="frac"><span>3 + 2</span><span>6</span></span>`
+                            ]
+                          },
+                          {
+                            pillBn: 'উপরে ৩ আর ২ যোগ করে ৫/৬ লিখি',
+                            pillEn: 'Add 3 + 2 on top → 5/6',
+                            voiceBn: 'এবার ৩ আর ২ যোগ করলে উত্তর হলো ৫/৬!',
+                            voiceEn: 'Adding 3 + 2 gives the final answer 5/6!',
+                            leftHtml: `<div class="step-animate text-2xl font-bold text-emerald-300 math-font"><span class="frac"><span>5</span><span>6</span></span> ✓</div>`,
+                            copyLines: [
+                              `<span class="frac"><span>1</span><span>2</span></span> + <span class="frac"><span>1</span><span>3</span></span>`,
+                              `= <span class="frac"><span>3 + 2</span><span>6</span></span>`,
+                              `= <span class="frac"><span>5</span><span>6</span></span> &nbsp; (উত্তর / Ans.)`
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    // Flatten Problems & Playlist Chapters
+    const allProblemsIndex = [];
+    const allPlaylistsIndex = [];
+    curriculumData.forEach((cls) => {
+      cls.books.forEach((bk) => {
+        bk.chapters.forEach((ch) => {
+          const chProblems = [];
+          ch.exercises.forEach((ex) => {
+            ex.problems.forEach((prob) => {
+              const entry = {
+                classId: cls.id,
+                classLabel: cls.label,
+                bookId: bk.id,
+                bookTitle: bk.title,
+                chapterId: ch.id,
+                chapterTitle: ch.title,
+                exerciseId: ex.id,
+                exerciseTitle: ex.title,
+                problem: prob
+              };
+              allProblemsIndex.push(entry);
+              chProblems.push(entry);
+            });
+          });
+          allPlaylistsIndex.push({
+            classId: cls.id,
+            classLabel: cls.label,
+            bookId: bk.id,
+            bookTitle: bk.title,
+            chapterId: ch.id,
+            chapterTitle: ch.title,
+            problems: chProblems
+          });
+        });
+      });
+    });
+
+    // --- State ---
+    let selectedFilterClassId = 'all';
+    let selectedClassId = 'hsc';
+    let selectedBookId = 'hsc-hm2';
+    let selectedChapterId = 'hsc-ch7';
+    let activeProblemEntry = allProblemsIndex[0];
+    let currentStep = 0;
+    let currentLang = 'bn';
+    let playTimer = null;
+
+    // --- Helper: Completed Map ---
+    function getCompletedMap() {
+      try { return JSON.parse(localStorage.getItem('ongkosir_completed') || '{}'); } catch (e) { return {}; }
+    }
+
+    // --- Render Sidebar Filters & Playlist Grid ---
+    const sidebarClassFilters = document.getElementById('sidebarClassFilters');
+    const mobileClassFilters = document.getElementById('mobileClassFilters');
+    const classTabsContainer = document.getElementById('classTabsContainer');
+    const playlistCardsGrid = document.getElementById('playlistCardsGrid');
+
+    function renderSidebarAndLibrary() {
+      const filters = [{ id: 'all', label: 'সব ক্লাস (All)' }, ...curriculumData.map((c) => ({ id: c.id, label: c.label }))];
+
+      const renderFilterBtns = (extraClass) => filters.map((f) => {
+        const active = f.id === selectedFilterClassId;
+        return `<button type="button" data-filter-class="${f.id}" class="${extraClass} w-full text-left rounded-xl px-3 py-2 text-xs transition ${
+          active ? 'bg-slate-900 font-bold text-white' : 'font-semibold text-slate-700 hover:bg-slate-100'
+        }">${f.label}</button>`;
+      }).join('');
+
+      sidebarClassFilters.innerHTML = renderFilterBtns('sidebar-filter-btn');
+      mobileClassFilters.innerHTML = renderFilterBtns('mobile-filter-btn');
+
+      classTabsContainer.innerHTML = filters.map((f) => {
+        const active = f.id === selectedFilterClassId;
+        return `<button type="button" data-filter-class="${f.id}" class="cls-tab rounded-full px-4 py-1.5 text-xs sm:text-sm font-bold transition ${
+          active ? 'bg-slate-900 text-white shadow-sm' : 'border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
+        }">${f.label}</button>`;
+      }).join('');
+
+      const completed = getCompletedMap();
+      const visiblePlaylists = selectedFilterClassId === 'all'
+        ? allPlaylistsIndex
+        : allPlaylistsIndex.filter((pl) => pl.classId === selectedFilterClassId);
+
+      playlistCardsGrid.innerHTML = visiblePlaylists.map((pl) => {
+        const total = pl.problems.length;
+        const done = pl.problems.filter((e) => completed[e.problem.id]).length;
+        const isCurrentPlaylist = activeProblemEntry && activeProblemEntry.chapterId === pl.chapterId;
+
+        return `
+          <div class="group overflow-hidden rounded-2xl border ${isCurrentPlaylist ? 'border-sky-500 ring-2 ring-sky-200' : 'border-slate-200'} bg-white shadow-xs hover:shadow-md transition flex flex-col">
+            <!-- YouTube Playlist 16:9 Thumbnail -->
+            <button type="button" data-open-playlist="${pl.chapterId}" class="open-pl-btn brand-gradient relative flex aspect-video w-full flex-col justify-between p-4 text-left text-white">
+              <div class="flex items-center justify-between gap-2 w-full">
+                <span class="rounded-full bg-white/15 px-2.5 py-0.5 text-[10px] font-bold text-sky-200">${pl.classLabel}</span>
+                <span class="rounded-md bg-slate-950/75 px-2 py-0.5 text-[11px] font-bold text-white">☰ ${total} অঙ্ক</span>
+              </div>
+              <div>
+                <div class="text-[11px] font-medium text-sky-200">${pl.bookTitle}</div>
+                <div class="mt-0.5 text-sm sm:text-base font-extrabold leading-snug line-clamp-2">${pl.chapterTitle}</div>
+              </div>
+              <div class="flex items-center justify-between w-full text-[11px] font-semibold text-sky-100">
+                <span>${done}/${total} সম্পন্ন</span>
+                <span class="rounded-full bg-white text-slate-900 px-2.5 py-0.5 font-bold group-hover:bg-sky-200 transition">▶ প্লেলিস্ট চালু</span>
+              </div>
+            </button>
+
+            <!-- Quick Problem Chips inside Card -->
+            <div class="p-3.5 space-y-1.5 flex-1 bg-slate-50/50">
+              ${pl.problems.map((entry, idx) => {
+                const isPlaying = activeProblemEntry && activeProblemEntry.problem.id === entry.problem.id;
+                const isDone = !!completed[entry.problem.id];
+                return `
+                  <button type="button" data-prob="${entry.problem.id}" class="card-prob-btn w-full flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-left text-xs transition ${
+                    isPlaying ? 'bg-sky-100 text-sky-900 font-bold' : 'bg-white border border-slate-200/80 text-slate-700 hover:border-sky-300'
+                  }">
+                    <span class="truncate">${idx + 1}. ${entry.problem.title}</span>
+                    <span class="shrink-0 text-[11px] font-bold ${isDone ? 'text-emerald-600' : 'text-sky-700'}">${isDone ? '✓' : '▶'}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function handleClassFilterClick(classId) {
+      selectedFilterClassId = classId;
+      renderSidebarAndLibrary();
+    }
+
+    sidebarClassFilters.addEventListener('click', (e) => {
+      const btn = e.target.closest('.sidebar-filter-btn');
+      if (!btn) return;
+      handleClassFilterClick(btn.dataset.filterClass);
+      document.getElementById('curriculum').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    mobileClassFilters.addEventListener('click', (e) => {
+      const btn = e.target.closest('.mobile-filter-btn');
+      if (!btn) return;
+      handleClassFilterClick(btn.dataset.filterClass);
+      mobileSidebarBackdrop.classList.add('hidden');
+      document.getElementById('curriculum').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    classTabsContainer.addEventListener('click', (e) => {
+      const btn = e.target.closest('.cls-tab');
+      if (!btn) return;
+      handleClassFilterClick(btn.dataset.filterClass);
+    });
+
+    playlistCardsGrid.addEventListener('click', (e) => {
+      const probBtn = e.target.closest('.card-prob-btn');
+      if (probBtn) {
+        loadProblemById(probBtn.dataset.prob, true);
+        return;
+      }
+      const plBtn = e.target.closest('.open-pl-btn');
+      if (plBtn) {
+        const pl = allPlaylistsIndex.find((p) => p.chapterId === plBtn.dataset.openPlaylist);
+        if (pl && pl.problems[0]) {
+          loadProblemById(pl.problems[0].problem.id, true);
+        }
+      }
+    });
+
+    // --- 4. Render Interactive YouTube Playlist Queue (Right Panel) ---
+    const playlistClassSelect = document.getElementById('playlistClassSelect');
+    const playlistBookSelect = document.getElementById('playlistBookSelect');
+    const playlistQueueItems = document.getElementById('playlistQueueItems');
+
+    function renderPlaylistQueue() {
+      const clsObj = curriculumData.find((c) => c.id === selectedClassId) || curriculumData[0];
+      if (!clsObj.books.some((b) => b.id === selectedBookId)) {
+        selectedBookId = clsObj.books[0].id;
+      }
+      const bkObj = clsObj.books.find((b) => b.id === selectedBookId) || clsObj.books[0];
+      if (!bkObj.chapters.some((ch) => ch.id === selectedChapterId)) {
+        selectedChapterId = bkObj.chapters[0].id;
+      }
+      const chObj = bkObj.chapters.find((ch) => ch.id === selectedChapterId) || bkObj.chapters[0];
+
+      playlistClassSelect.innerHTML = curriculumData.map((c) =>
+        `<option value="${c.id}" ${c.id === clsObj.id ? 'selected' : ''}>${c.label}</option>`
+      ).join('');
+
+      playlistBookSelect.innerHTML = clsObj.books.map((b) =>
+        `<option value="${b.id}" ${b.id === bkObj.id ? 'selected' : ''}>${b.title}</option>`
+      ).join('');
+
+      document.getElementById('playlistHeaderTitle').textContent = chObj.title;
+      document.getElementById('playlistHeaderMeta').textContent = `${clsObj.label} • ${bkObj.title}`;
+
+      const completed = getCompletedMap();
+      const chapterEntries = allProblemsIndex.filter((e) => e.chapterId === chObj.id);
+
+      playlistQueueItems.innerHTML = chapterEntries.map((entry, idx) => {
+        const isActive = activeProblemEntry && activeProblemEntry.problem.id === entry.problem.id;
+        const isDone = !!completed[entry.problem.id];
+        return `
+          <button type="button" data-prob="${entry.problem.id}" class="pl-item-btn w-full flex items-start gap-2.5 rounded-xl p-2.5 text-left transition ${
+            isActive ? 'bg-sky-50 border border-sky-300' : 'hover:bg-slate-50 border border-transparent'
+          }">
+            <div class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-[11px] font-extrabold ${
+              isActive ? 'bg-sky-600 text-white' : 'bg-slate-100 text-slate-600'
+            }">
+              ${isActive ? '▶' : idx + 1}
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="text-xs font-bold leading-snug ${isActive ? 'text-sky-900' : 'text-slate-800'}">
+                ${entry.problem.title}
+              </div>
+              <div class="mt-1 flex items-center gap-2 text-[11px] text-slate-500">
+                <span>${entry.exerciseTitle}</span>
+                <span>•</span>
+                <span>${entry.problem.steps.length} ধাপ</span>
+              </div>
+            </div>
+            ${isDone ? '<span class="shrink-0 rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-700">✓</span>' : ''}
+          </button>
+        `;
+      }).join('');
+    }
+
+    playlistClassSelect.addEventListener('change', () => {
+      selectedClassId = playlistClassSelect.value;
+      const clsObj = curriculumData.find((c) => c.id === selectedClassId);
+      if (clsObj && clsObj.books[0] && clsObj.books[0].chapters[0] && clsObj.books[0].chapters[0].exercises[0]) {
+        loadProblemById(clsObj.books[0].chapters[0].exercises[0].problems[0].id, false);
+      }
+    });
+
+    playlistBookSelect.addEventListener('change', () => {
+      selectedBookId = playlistBookSelect.value;
+      const clsObj = curriculumData.find((c) => c.id === selectedClassId);
+      const bkObj = clsObj && clsObj.books.find((b) => b.id === selectedBookId);
+      if (bkObj && bkObj.chapters[0] && bkObj.chapters[0].exercises[0]) {
+        loadProblemById(bkObj.chapters[0].exercises[0].problems[0].id, false);
+      }
+    });
+
+    playlistQueueItems.addEventListener('click', (e) => {
+      const btn = e.target.closest('.pl-item-btn');
+      if (!btn) return;
+      loadProblemById(btn.dataset.prob, false);
+    });
+
+    // --- 5. Load Problem & Split-Screen Player ---
+    const btnLangBn = document.getElementById('btnLangBn');
+    const btnLangEn = document.getElementById('btnLangEn');
+    const probPromptLabel = document.getElementById('probPromptLabel');
+    const probConceptBadge = document.getElementById('probConceptBadge');
+    const leftConceptStage = document.getElementById('leftConceptStage');
+    const leftActionPill = document.getElementById('leftActionPill');
+    const rightCopyStage = document.getElementById('rightCopyStage');
+    const stepCounterLabel = document.getElementById('stepCounterLabel');
+    const voiceoverHint = document.getElementById('voiceoverHint');
+    const stepProgressBar = document.getElementById('stepProgressBar');
+    const stepTimelineDots = document.getElementById('stepTimelineDots');
+    const btnPrevStep = document.getElementById('btnPrevStep');
+    const btnNextStep = document.getElementById('btnNextStep');
+    const btnPlayPause = document.getElementById('btnPlayPause');
+    const btnResetDemo = document.getElementById('btnResetDemo');
+
+    function loadProblemById(probId, scrollToClassroom = false) {
+      const entry = allProblemsIndex.find((item) => item.problem.id === probId);
+      if (!entry) return;
+      stopAutoPlay();
+      selectedClassId = entry.classId;
+      selectedBookId = entry.bookId;
+      selectedChapterId = entry.chapterId;
+      activeProblemEntry = entry;
+      currentStep = 0;
+
+      document.getElementById('activeBreadcrumb').textContent =
+        `${entry.classLabel} > ${entry.bookTitle} > ${entry.chapterTitle} > ${entry.exerciseTitle}`;
+      document.getElementById('activeProblemTitle').textContent = entry.problem.title;
+      document.getElementById('problemStatementBox').innerHTML = entry.problem.statementHtml;
+
+      renderPlaylistQueue();
+      renderSidebarAndLibrary();
+      setLectureLang(currentLang);
+      updateProgressUI();
+
+      if (scrollToClassroom) {
+        document.getElementById('classroom').scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function setLectureLang(lang) {
+      currentLang = lang;
+      const p = activeProblemEntry.problem;
+      if (lang === 'bn') {
+        btnLangBn.className = 'rounded-full bg-sky-600 px-2.5 py-1 text-white shadow-sm transition';
+        btnLangEn.className = 'rounded-full px-2.5 py-1 text-slate-300 hover:text-white transition';
+        probPromptLabel.textContent = p.promptBn;
+        probConceptBadge.textContent = 'Concept • বাংলা ভার্সন';
+      } else {
+        btnLangEn.className = 'rounded-full bg-sky-600 px-2.5 py-1 text-white shadow-sm transition';
+        btnLangBn.className = 'rounded-full px-2.5 py-1 text-slate-300 hover:text-white transition';
+        probPromptLabel.textContent = p.promptEn;
+        probConceptBadge.textContent = 'Concept • English Version';
+      }
+      renderStep(currentStep);
+    }
+
+    btnLangBn.addEventListener('click', () => setLectureLang('bn'));
+    btnLangEn.addEventListener('click', () => setLectureLang('en'));
+
+    function renderStep(index) {
+      const steps = activeProblemEntry.problem.steps;
+      const step = steps[index];
+      leftConceptStage.innerHTML = step.leftHtml;
+      leftActionPill.textContent = currentLang === 'bn' ? step.pillBn : step.pillEn;
+
+      rightCopyStage.innerHTML = step.copyLines.map((line, i) => {
+        const cursor = i === step.copyLines.length - 1 ? '<span class="copy-cursor"></span>' : '';
+        return `<div class="${i === step.copyLines.length - 1 ? 'step-animate' : ''}">${line}${cursor}</div>`;
+      }).join('');
+
+      stepCounterLabel.textContent = `Step ${index + 1} of ${steps.length}`;
+      voiceoverHint.textContent = currentLang === 'bn' ? step.voiceBn : step.voiceEn;
+      stepProgressBar.style.width = `${Math.round(((index + 1) / steps.length) * 100)}%`;
+
+      stepTimelineDots.innerHTML = steps.map((_, i) => `
+        <button type="button" data-step-idx="${i}" class="step-dot-btn rounded-full px-2 py-0.5 text-[10px] font-bold transition ${
+          i === index ? 'bg-sky-500 text-white' : i < index ? 'bg-emerald-600/80 text-white' : 'bg-slate-800 text-slate-400 hover:bg-slate-700'
+        }">ধাপ ${i + 1}</button>
+      `).join('');
+
+      btnPrevStep.disabled = index === 0;
+      btnNextStep.disabled = index === steps.length - 1;
+    }
+
+    stepTimelineDots.addEventListener('click', (e) => {
+      const btn = e.target.closest('.step-dot-btn');
+      if (!btn) return;
+      stopAutoPlay();
+      currentStep = Number(btn.dataset.stepIdx);
+      renderStep(currentStep);
+    });
+
+    function stopAutoPlay() {
+      if (playTimer) {
+        clearInterval(playTimer);
+        playTimer = null;
+      }
+      btnPlayPause.textContent = '▶ অটো প্লে';
+    }
+
+    btnPrevStep.addEventListener('click', () => {
+      stopAutoPlay();
+      if (currentStep > 0) {
+        currentStep--;
+        renderStep(currentStep);
+      }
+    });
+
+    btnNextStep.addEventListener('click', () => {
+      stopAutoPlay();
+      const steps = activeProblemEntry.problem.steps;
+      if (currentStep < steps.length - 1) {
+        currentStep++;
+        renderStep(currentStep);
+      }
+    });
+
+    btnResetDemo.addEventListener('click', () => {
+      stopAutoPlay();
+      currentStep = 0;
+      renderStep(currentStep);
+    });
+
+    btnPlayPause.addEventListener('click', () => {
+      if (playTimer) {
+        stopAutoPlay();
+        return;
+      }
+      const steps = activeProblemEntry.problem.steps;
+      if (currentStep >= steps.length - 1) {
+        currentStep = 0;
+        renderStep(currentStep);
+      }
+      btnPlayPause.textContent = '⏸ বিরতি';
+      playTimer = setInterval(() => {
+        const currentSteps = activeProblemEntry.problem.steps;
+        if (currentStep < currentSteps.length - 1) {
+          currentStep++;
+          renderStep(currentStep);
+        } else {
+          const autoNext = document.getElementById('chkAutoNext').checked;
+          const idx = allProblemsIndex.findIndex((e) => e.problem.id === activeProblemEntry.problem.id);
+          if (autoNext && idx >= 0 && idx + 1 < allProblemsIndex.length) {
+            loadProblemById(allProblemsIndex[idx + 1].problem.id, false);
+          } else {
+            stopAutoPlay();
+          }
+        }
+      }, 2400);
+    });
+
+    // --- 6. YouTube Search Bar Logic ---
+    const ytSearchInput = document.getElementById('ytSearchInput');
+    const ytSearchResults = document.getElementById('ytSearchResults');
+
+    function filterProblemsByQuery(q) {
+      const norm = q.trim().toLowerCase();
+      if (!norm) return [];
+      return allProblemsIndex.filter((entry) => {
+        const hay = [
+          entry.classLabel,
+          entry.bookTitle,
+          entry.chapterTitle,
+          entry.exerciseTitle,
+          entry.problem.title,
+          ...entry.problem.keywords
+        ].join(' ').toLowerCase();
+        return hay.includes(norm);
+      });
+    }
+
+    function showTopSearchDropdown(q) {
+      const matches = filterProblemsByQuery(q);
+      if (!q.trim()) {
+        ytSearchResults.classList.add('hidden');
+        return;
+      }
+      ytSearchResults.innerHTML = '';
+      if (matches.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'p-3 text-xs text-slate-500';
+        empty.textContent = 'কোনো অঙ্ক পাওয়া যায়নি। "7.1", "ভগ্নাংশ", "matrix", বা "sin" লিখে দেখুন।';
+        ytSearchResults.appendChild(empty);
+      } else {
+        matches.forEach((m) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'w-full text-left rounded-xl p-2.5 hover:bg-sky-50 transition';
+          const t = document.createElement('div');
+          t.className = 'text-xs font-bold text-slate-900';
+          t.textContent = m.problem.title;
+          const sub = document.createElement('div');
+          sub.className = 'text-[11px] text-slate-500 mt-0.5';
+          sub.textContent = `${m.classLabel} • ${m.chapterTitle}`;
+          btn.appendChild(t);
+          btn.appendChild(sub);
+          btn.addEventListener('click', () => {
+            loadProblemById(m.problem.id, true);
+            ytSearchResults.classList.add('hidden');
+            ytSearchInput.value = '';
+          });
+          ytSearchResults.appendChild(btn);
+        });
+      }
+      ytSearchResults.classList.remove('hidden');
+    }
+
+    ytSearchInput.addEventListener('input', () => showTopSearchDropdown(ytSearchInput.value));
+    document.getElementById('ytSearchForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const matches = filterProblemsByQuery(ytSearchInput.value);
+      if (matches[0]) {
+        loadProblemById(matches[0].problem.id, true);
+        ytSearchResults.classList.add('hidden');
+      } else {
+        showTopSearchDropdown(ytSearchInput.value);
+      }
+    });
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('#ytSearchForm') && !e.target.closest('#ytSearchResults')) {
+        ytSearchResults.classList.add('hidden');
+      }
+    });
+    document.getElementById('mobileSearchForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = document.getElementById('mobileSearchInput').value;
+      const matches = filterProblemsByQuery(val);
+      if (matches[0]) {
+        loadProblemById(matches[0].problem.id, true);
+      } else {
+        toggleChatbot(true);
+        runBotSearch(val);
+      }
+    });
+
+    // --- 7. Role Benefits Switcher ---
+    const audienceData = {
+      students: [
+        { title: 'গাইড বইয়ের সীমাবদ্ধতা', body: 'গাইড বইয়ে শুধু উত্তর দেওয়া থাকে—কোন লাইনের পর কোন লাইন কেন এল, তা বোঝা যায় না।' },
+        { title: 'বাম ও ডান স্ক্রিন সুবিধা', body: 'বাম পাশে রঙিন ও ভিজ্যুয়াল ব্যাখ্যায় মূল সূত্র বুঝে নিন, আর ডান পাশের সাদা খাতায় হুবহু পরীক্ষার নিয়মে সমাধান দেখুন।' },
+        { title: 'পরীক্ষায় আত্মবিশ্বাস', body: 'মুখস্থ না করে নিজের মতো করে অঙ্ক বুঝে বোর্ড ও স্কুল পরীক্ষায় পূর্ণ নম্বর পাওয়ার প্রস্তুতি নিন।' }
+      ],
+      parents: [
+        { title: 'ঘরেই সহজ গাইডলাইন', body: 'ক্লাস ১–৫ এর বাচ্চাদের নতুন বইয়ের অঙ্ক নিজে দেখে মনে করা অনেক সময় কঠিন হয়ে পড়ে।' },
+        { title: 'বাবা-মায়ের জন্য সহজ ব্যাখ্যা', body: 'প্রথমে নিজে মাত্র ১–২ মিনিটের ধাপে ধাপে বাংলা ব্যাখ্যা দেখে নিন, তারপর সহজেই সন্তানকে বুঝিয়ে দিন।' },
+        { title: 'নিরাপদ ও সাশ্রয়ী', body: 'আলাদা হোম টিউটরের ওপর নির্ভর না করেই সন্তানের গণিতের শক্ত ভিত্তি গড়ে তুলুন।' }
+      ],
+      teachers: [
+        { title: 'ক্লাসরুম প্রস্তুতি', body: 'প্রতিটি অধ্যায়ের প্রতিটি অঙ্ক মাইক্রো-স্টেপ আকারে সাজানো, যা ক্লাসে উপস্থাপন করা খুব সহজ।' },
+        { title: 'ভিজ্যুয়াল ও বোর্ড স্ট্যান্ডার্ড', body: 'বাম পাশে কনসেপ্ট ভিজ্যুয়ালাইজেশন এবং ডান পাশে পরিচ্ছন্ন খাতার ফরম্যাট—দুটোই একসাথে রেডি পাবেন।' },
+        { title: 'প্রিন্টেবল ও দ্বিভাষিক', body: 'বাংলা ও ইংরেজি ভার্সনে লেকচার দেখুন এবং প্রিন্ট বাটন ব্যবহার করে সরাসরি ক্লাস নোট তৈরি করুন।' }
+      ]
+    };
+
+    const audienceCard = document.getElementById('audienceCard');
+    const audTabs = document.querySelectorAll('.aud-tab');
+
+    function renderAudience(key) {
+      audienceCard.innerHTML = audienceData[key].map((item) => `
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs step-animate">
+          <h3 class="text-sm font-bold uppercase tracking-wide text-sky-700">${item.title}</h3>
+          <p class="mt-2 text-xs sm:text-sm leading-relaxed text-slate-700">${item.body}</p>
+        </div>
+      `).join('');
+
+      audTabs.forEach((tab) => {
+        tab.className = tab.dataset.aud === key
+          ? 'aud-tab rounded-full bg-slate-900 px-4 py-2 text-xs sm:text-sm font-bold text-white shadow-sm transition'
+          : 'aud-tab rounded-full border border-slate-200 bg-white px-4 py-2 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 transition';
+      });
+    }
+    audTabs.forEach((tab) => tab.addEventListener('click', () => renderAudience(tab.dataset.aud)));
+
+    // --- 8. Payment Gateway Logic ---
+    let selectedPlanName = 'Student Monthly';
+    let selectedPlanAmount = '250';
+
+    document.querySelectorAll('.plan-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedPlanName = btn.dataset.plan;
+        selectedPlanAmount = btn.dataset.amount;
+        document.getElementById('selectedAmountText').textContent = `৳${selectedPlanAmount}`;
+        document.getElementById('selectedPlanLabel').textContent = `${selectedPlanName} (৳${selectedPlanAmount})`;
+        document.querySelectorAll('.plan-btn').forEach((b) => {
+          b.className = b === btn
+            ? 'plan-btn rounded-xl border-2 border-sky-600 bg-sky-50 p-3 text-left transition'
+            : 'plan-btn rounded-xl border border-slate-200 bg-white p-3 text-left hover:border-slate-300 transition';
+        });
+      });
+    });
+
+    document.querySelectorAll('.gw-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const gw = btn.dataset.gw;
+        document.querySelectorAll('.gw-tab').forEach((b) => {
+          b.className = b === btn
+            ? 'gw-tab rounded-lg bg-pink-600 px-3.5 py-2 text-xs font-bold text-white shadow-sm transition'
+            : 'gw-tab rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50 transition';
+        });
+        const box = document.getElementById('gatewayDetailsBox');
+        if (gw === 'bkash') {
+          box.classList.remove('hidden');
+        } else {
+          const msg = document.getElementById('bkashFormMessage');
+          msg.className = 'mt-4 rounded-xl border border-sky-200 bg-sky-50 p-3.5 text-xs font-medium text-sky-800';
+          msg.textContent = `${gw === 'nagad' ? 'Nagad' : 'Card / SSLCommerz'} শীঘ্রই যুক্ত হচ্ছে। এখনই bKash Merchant (01707553755) ব্যবহার করুন।`;
+        }
+      });
+    });
+
+    const btnCopyBkash = document.getElementById('btnCopyBkash');
+    const copyBkashStatus = document.getElementById('copyBkashStatus');
+    btnCopyBkash.addEventListener('click', () => {
+      const num = '01707553755';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(num).then(() => copyBkashStatus.classList.remove('hidden')).catch(() => fallbackCopy(num));
+      } else {
+        fallbackCopy(num);
+      }
+    });
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      copyBkashStatus.classList.remove('hidden');
+    }
+
+    const bkashForm = document.getElementById('bkashForm');
+    const bkashFormMessage = document.getElementById('bkashFormMessage');
+    bkashForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const phone = document.getElementById('payerPhone').value.trim();
+      const trx = document.getElementById('payerTrxId').value.trim().toUpperCase();
+      const role = document.getElementById('payerAudience').value;
+
+      bkashFormMessage.className = 'mt-4 rounded-xl border p-3.5 text-xs font-medium';
+      if (!/^01[3-9]\d{8}$/.test(phone)) {
+        bkashFormMessage.classList.add('bg-red-50', 'text-red-700', 'border-red-200');
+        bkashFormMessage.textContent = 'সঠিক ১১ সংখ্যার বাংলাদেশি মোবাইল নম্বর দিন (01XXXXXXXXX)।';
+        return;
+      }
+      if (!/^[A-Z0-9]{6,20}$/.test(trx)) {
+        bkashFormMessage.classList.add('bg-red-50', 'text-red-700', 'border-red-200');
+        bkashFormMessage.textContent = 'সঠিক bKash TrxID দিন (৬–২০ অক্ষর বা সংখ্যা)।';
+        return;
+      }
+      bkashFormMessage.classList.add('bg-emerald-50', 'text-emerald-800', 'border-emerald-200');
+      bkashFormMessage.textContent = `পেমেন্ট রেফারেন্স গ্রহণ করা হয়েছে: ${selectedPlanName} (৳${selectedPlanAmount}) — ${role} (${phone}), TrxID: ${trx}।`;
+    });
+
+    // --- 9. Login / Registration System ---
+    let authMode = 'login';
+    const authModal = document.getElementById('authModal');
+    const authHeaderArea = document.getElementById('authHeaderArea');
+    const tabLoginMode = document.getElementById('tabLoginMode');
+    const tabRegisterMode = document.getElementById('tabRegisterMode');
+    const authRoleWrapper = document.getElementById('authRoleWrapper');
+    const authFeedback = document.getElementById('authFeedback');
+
+    function getStoredUsers() {
+      try { return JSON.parse(localStorage.getItem('ongkosir_users') || '{}'); } catch (e) { return {}; }
+    }
+
+    function getCurrentUser() {
+      try { return JSON.parse(localStorage.getItem('ongkosir_current_user') || 'null'); } catch (e) { return null; }
+    }
+
+    function renderAuthHeader() {
+      const user = getCurrentUser();
+      authHeaderArea.innerHTML = '';
+      if (user) {
+        const badge = document.createElement('span');
+        badge.className = 'hidden sm:inline-block rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-1 text-xs font-bold text-emerald-800';
+        badge.textContent = `${user.id} (${user.role})`;
+        const outBtn = document.createElement('button');
+        outBtn.type = 'button';
+        outBtn.className = 'rounded-full border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition';
+        outBtn.textContent = 'Logout';
+        outBtn.addEventListener('click', () => {
+          try { localStorage.removeItem('ongkosir_current_user'); } catch (e) {}
+          renderAuthHeader();
+        });
+        authHeaderArea.appendChild(badge);
+        authHeaderArea.appendChild(outBtn);
+      } else {
+        const inBtn = document.createElement('button');
+        inBtn.type = 'button';
+        inBtn.id = 'btnOpenLogin';
+        inBtn.className = 'rounded-full bg-slate-900 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-slate-800 transition';
+        inBtn.textContent = 'লগইন';
+        inBtn.addEventListener('click', () => {
+          authModal.classList.remove('hidden');
+          authModal.classList.add('flex');
+        });
+        authHeaderArea.appendChild(inBtn);
+      }
+    }
+
+    document.getElementById('btnCloseAuthModal').addEventListener('click', () => {
+      authModal.classList.add('hidden');
+      authModal.classList.remove('flex');
+    });
+
+    tabLoginMode.addEventListener('click', () => {
+      authMode = 'login';
+      tabLoginMode.className = 'flex-1 rounded-md bg-white py-1.5 text-slate-900 shadow-xs transition';
+      tabRegisterMode.className = 'flex-1 rounded-md py-1.5 text-slate-600 transition';
+      authRoleWrapper.classList.add('hidden');
+      document.getElementById('btnAuthSubmit').textContent = 'Sign In';
+      authFeedback.classList.add('hidden');
+    });
+
+    tabRegisterMode.addEventListener('click', () => {
+      authMode = 'register';
+      tabRegisterMode.className = 'flex-1 rounded-md bg-white py-1.5 text-slate-900 shadow-xs transition';
+      tabLoginMode.className = 'flex-1 rounded-md py-1.5 text-slate-600 transition';
+      authRoleWrapper.classList.remove('hidden');
+      document.getElementById('btnAuthSubmit').textContent = 'Create Account';
+      authFeedback.classList.add('hidden');
+    });
+
+    document.getElementById('btnDemoLogin').addEventListener('click', () => {
+      try { localStorage.setItem('ongkosir_current_user', JSON.stringify({ id: 'student01', role: 'Student' })); } catch (e) {}
+      renderAuthHeader();
+      authModal.classList.add('hidden');
+      authModal.classList.remove('flex');
+    });
+
+    document.getElementById('authForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const uid = document.getElementById('authUserId').value.trim();
+      const pass = document.getElementById('authPassword').value;
+      const role = document.getElementById('authRole').value;
+      authFeedback.className = 'mt-3 rounded-xl border p-3 text-xs font-medium';
+
+      if (uid.length < 3 || pass.length < 4) {
+        authFeedback.classList.add('bg-red-50', 'text-red-700', 'border-red-200');
+        authFeedback.textContent = 'ইউজার আইডি (কমপক্ষে ৩ অক্ষর) ও পাসওয়ার্ড (কমপক্ষে ৪ অক্ষর) দিন।';
+        return;
+      }
+
+      const users = getStoredUsers();
+      if (authMode === 'register') {
+        users[uid] = { pass, role };
+        try {
+          localStorage.setItem('ongkosir_users', JSON.stringify(users));
+          localStorage.setItem('ongkosir_current_user', JSON.stringify({ id: uid, role }));
+        } catch (err) {}
+        renderAuthHeader();
+        authModal.classList.add('hidden');
+        authModal.classList.remove('flex');
+      } else {
+        if (users[uid] && users[uid].pass !== pass) {
+          authFeedback.classList.add('bg-red-50', 'text-red-700', 'border-red-200');
+          authFeedback.textContent = 'পাসওয়ার্ডটি সঠিক নয়।';
+          return;
+        }
+        const matchedRole = users[uid] ? users[uid].role : 'Student';
+        try { localStorage.setItem('ongkosir_current_user', JSON.stringify({ id: uid, role: matchedRole })); } catch (err) {}
+        renderAuthHeader();
+        authModal.classList.add('hidden');
+        authModal.classList.remove('flex');
+      }
+    });
+
+    // --- 10. Math Finder Chatbot ---
+    const chatbotWindow = document.getElementById('chatbotWindow');
+    const chatMessages = document.getElementById('chatMessages');
+    const chatInput = document.getElementById('chatInput');
+
+    function toggleChatbot(forceOpen) {
+      const isHidden = chatbotWindow.classList.contains('hidden');
+      const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : isHidden;
+      if (shouldOpen) {
+        chatbotWindow.classList.remove('hidden');
+        chatbotWindow.classList.add('flex');
+      } else {
+        chatbotWindow.classList.add('hidden');
+        chatbotWindow.classList.remove('flex');
+      }
+    }
+
+    document.getElementById('btnToggleChatbot').addEventListener('click', () => toggleChatbot());
+    document.getElementById('btnOpenBotFromWatch').addEventListener('click', () => toggleChatbot(true));
+    document.getElementById('btnCloseChatbot').addEventListener('click', () => toggleChatbot(false));
+
+    function appendBotText(text) {
+      const bubble = document.createElement('div');
+      bubble.className = 'rounded-xl bg-white border border-slate-200 p-2.5 text-slate-700 shadow-xs max-w-[90%]';
+      bubble.textContent = text;
+      chatMessages.appendChild(bubble);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function appendUserText(text) {
+      const wrap = document.createElement('div');
+      wrap.className = 'flex justify-end';
+      const bubble = document.createElement('div');
+      bubble.className = 'rounded-xl bg-sky-700 text-white p-2.5 max-w-[85%]';
+      bubble.textContent = text;
+      wrap.appendChild(bubble);
+      chatMessages.appendChild(wrap);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function runBotSearch(query) {
+      const q = query.trim();
+      if (!q) return;
+      appendUserText(q);
+      const matches = filterProblemsByQuery(q);
+
+      if (matches.length === 0) {
+        appendBotText('দুঃখিত, এই নামে কোনো অঙ্ক পাওয়া যায়নি। "tan", "matrix", "sin", বা "ভগ্নাংশ" লিখে চেষ্টা করুন।');
+        return;
+      }
+
+      appendBotText(`${matches.length}টি অঙ্ক পাওয়া গেছে — নিচের যেকোনোটিতে ক্লিক করলেই সরাসরি প্লেয়ারে চালু হবে:`);
+      matches.forEach((m) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'w-full text-left rounded-xl border border-sky-200 bg-sky-50 p-2.5 hover:bg-sky-100 transition';
+        const titleEl = document.createElement('div');
+        titleEl.className = 'font-bold text-sky-900';
+        titleEl.textContent = m.problem.title;
+        const metaEl = document.createElement('div');
+        metaEl.className = 'text-[11px] text-slate-600 mt-0.5';
+        metaEl.textContent = `${m.classLabel} • ${m.exerciseTitle}`;
+        btn.appendChild(titleEl);
+        btn.appendChild(metaEl);
+        btn.addEventListener('click', () => {
+          loadProblemById(m.problem.id, true);
+          toggleChatbot(false);
+        });
+        chatMessages.appendChild(btn);
+      });
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    document.getElementById('chatForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = chatInput.value;
+      chatInput.value = '';
+      runBotSearch(val);
+    });
+
+    document.querySelectorAll('.bot-chip').forEach((chip) => {
+      chip.addEventListener('click', () => runBotSearch(chip.dataset.q));
+    });
+
+    // --- 11. Progress, Print & Billing Cycle ---
+    function updateProgressUI() {
+      const completed = getCompletedMap();
+      const total = allProblemsIndex.length;
+      const doneCount = allProblemsIndex.filter((e) => completed[e.problem.id]).length;
+      const pct = total ? Math.round((doneCount / total) * 100) : 0;
+      document.getElementById('overallProgressText').textContent = `${doneCount} of ${total} Problems Completed (${pct}%)`;
+      document.getElementById('overallProgressBar').style.width = `${pct}%`;
+
+      const btnMark = document.getElementById('btnMarkComplete');
+      if (activeProblemEntry && completed[activeProblemEntry.problem.id]) {
+        btnMark.textContent = '✓ সম্পন্ন';
+        btnMark.className = 'rounded-lg border border-emerald-500 bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white transition';
+      } else {
+        btnMark.textContent = '✓ সম্পন্ন হয়েছে';
+        btnMark.className = 'rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-3 py-1.5 text-xs font-bold text-emerald-300 hover:bg-emerald-500/25 transition';
+      }
+    }
+
+    document.getElementById('btnMarkComplete').addEventListener('click', () => {
+      if (!activeProblemEntry) return;
+      const map = getCompletedMap();
+      const pid = activeProblemEntry.problem.id;
+      map[pid] = !map[pid];
+      try { localStorage.setItem('ongkosir_completed', JSON.stringify(map)); } catch (e) {}
+      updateProgressUI();
+      renderPlaylistQueue();
+      renderSidebarAndLibrary();
+    });
+
+    document.getElementById('btnPrintCopy').addEventListener('click', () => window.print());
+
+    const btnBillMonthly = document.getElementById('btnBillMonthly');
+    const btnBillAnnual = document.getElementById('btnBillAnnual');
+
+    function setBillingCycle(cycle) {
+      if (cycle === 'monthly') {
+        btnBillMonthly.className = 'rounded-lg bg-white px-3 py-1.5 text-slate-900 shadow-xs transition';
+        btnBillAnnual.className = 'rounded-lg px-3 py-1.5 text-slate-600 hover:text-slate-900 transition';
+      } else {
+        btnBillAnnual.className = 'rounded-lg bg-white px-3 py-1.5 text-slate-900 shadow-xs transition';
+        btnBillMonthly.className = 'rounded-lg px-3 py-1.5 text-slate-600 hover:text-slate-900 transition';
+      }
+      const planBtns = document.querySelectorAll('.plan-btn');
+      const prices = cycle === 'monthly' ? ['250', '200', '1990'] : ['2550', '2040', '1690'];
+      const labels = cycle === 'monthly' ? ['৳250', '৳200', '৳1,990'] : ['৳2,550/yr', '৳2,040/yr', '৳1,690/yr'];
+      planBtns.forEach((b, idx) => {
+        b.dataset.amount = prices[idx];
+        b.querySelector('.text-lg').textContent = labels[idx];
+      });
+      const activePlanBtn = document.querySelector('.plan-btn.border-sky-600') || planBtns[0];
+      selectedPlanAmount = activePlanBtn.dataset.amount;
+      document.getElementById('selectedAmountText').textContent = `৳${selectedPlanAmount}`;
+      document.getElementById('selectedPlanLabel').textContent = `${selectedPlanName} (৳${selectedPlanAmount})`;
+    }
+    btnBillMonthly.addEventListener('click', () => setBillingCycle('monthly'));
+    btnBillAnnual.addEventListener('click', () => setBillingCycle('annual'));
+
+    // --- Initial Render ---
+    appendBotText('স্বাগতম! আপনি কোন ক্লাস, অধ্যায় বা অঙ্ক খুঁজছেন তা লিখুন (যেমন: "7.1", "ভগ্নাংশ", "matrix", "sin")।');
+    renderAuthHeader();
+    loadProblemById('p-tan-cos', false);
+    renderAudience('students');
+  </script>
+</body>
+</html>
