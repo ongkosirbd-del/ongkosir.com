@@ -21,7 +21,7 @@
   const words = {
     'খসড়া ডিজাইন: কোর্স, বই ও দাম সবই নমুনা। এখান থেকে কোনো অর্ডার বা টাকা জমা হয় না।': 'Draft design: courses, books and prices are samples. No order or money is taken here.',
     'কোর্স ও শিক্ষা উপকরণ': 'Courses and materials', '(খসড়া)': '(draft)',
-    'দেখে বুঝি, বুঝে লিখি,': 'See and understand, understand and write,', 'লিখে শিখি': 'write and learn', 'আপনার শ্রেণি বেছে নিন': 'Choose your class',
+    'দেখে বুঝি, বুঝে লিখি,': 'See and understand, understand and write,', 'লিখে শিখি': 'write and learn', 'দেখে বুঝি বুঝে লিখি লিখে শিখি': 'Observe Write Learn', 'দেখে বুঝি': 'See and understand', 'বুঝে লিখি': 'understand and write', 'আপনার শ্রেণি বেছে নিন': 'Choose your class',
     'নিম্ন মাধ্যমিক': 'Junior secondary', 'প্রাথমিক': 'Primary', '৯ম–১০ম শ্রেণি': 'Class 9–10', 'একাদশ–দ্বাদশ': 'Class 11–12',
     'ফ্রি লেকচার দেখুন': 'Watch free lectures', 'বই ও খাতা ঘরে বসে নিন': 'Books and notebooks at your door', 'পার্সেলে আপনার ঠিকানায়': 'Sent to your address by parcel',
     'ফ্রি Shorts': 'Free Shorts',
