@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Payment approval — ongkosir.com</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 0 auto; padding: 16px; color: #0f172a; }
+    article { border: 1px solid #cbd5e1; border-radius: 12px; padding: 12px; margin: 12px 0; }
+    button { padding: 8px 14px; margin: 8px 8px 0 0; border-radius: 8px; border: 1px solid #94a3b8; cursor: pointer; }
+    strong { font-size: 1.1em; }
+  </style>
+</head>
+<body>
+  <h1>Payment approval</h1>
+  <p>Approve only after the same TrxID, amount and number appear in your bKash statement.</p>
+  <button id="login" type="button">Sign in with Google</button>
+  <p id="note"></p>
+  <main id="list"></main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="config.js"></script>
+  <script>
+    const cfg = window.ONGKOSIR_CONFIG;
+    const note = document.getElementById('note');
+    const list = document.getElementById('list');
+    const login = document.getElementById('login');
+    const db = cfg.supabaseUrl && window.supabase ? window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey) : null;
+
+    function add(parent, tag, text) {
+      const el = parent.appendChild(document.createElement(tag));
+      el.textContent = text;
+      return el;
+    }
+
+    async function load() {
+      const { data: isAdmin, error: adminError } = await db.rpc('is_admin');
+      if (adminError || !isAdmin) { note.textContent = 'This account is not an admin.'; return; }
+      const { data, error } = await db.from('payments').select('*').eq('status', 'pending').order('created_at');
+      if (error) { note.textContent = 'Could not load payments.'; return; }
+      // Clear only now: two login events can run load() at once and would list each payment twice.
+      list.textContent = '';
+      note.textContent = data.length ? `${data.length} waiting` : 'No payments are waiting.';
+      for (const p of data) {
+        const card = add(list, 'article', '');
+        add(card, 'strong', `${p.trx_id} — ৳${p.amount}`);
+        add(card, 'div', `From ${p.phone} · ${p.email} · ${p.audience}`);
+        add(card, 'div', `${p.plan_code} · ${new Date(p.created_at).toLocaleString('en-GB')}`);
+        for (const [label, approve] of [['Approve', true], ['Reject', false]]) {
+          add(card, 'button', label).addEventListener('click', async () => {
+            if (!confirm(`${label} ${p.trx_id} (৳${p.amount})?`)) return;
+            const { error: failed } = await db.rpc('review_payment', { payment_id: p.id, approve });
+            if (failed) alert(failed.message);
+            load();
+          });
+        }
+      }
+    }
+
+    login.addEventListener('click', () => {
+      if (!db) { note.textContent = 'Fill in config.js first.'; return; }
+      db.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } });
+    });
+
+    if (db) db.auth.onAuthStateChange((_e, session) => {
+      login.hidden = !!session;
+      if (session) setTimeout(load, 0); else list.textContent = '';
+    });
+  </script>
+</body>
+</html>
