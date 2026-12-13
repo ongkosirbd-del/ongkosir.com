@@ -6,11 +6,12 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Payment approval — ongkosir.com</title>
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 0 auto; padding: 16px; color: #0f172a; }
+    body { font-family: 'Kalpurush', system-ui, sans-serif; max-width: 640px; margin: 0 auto; padding: 16px; color: #0f172a; }
     article { border: 1px solid #cbd5e1; border-radius: 12px; padding: 12px; margin: 12px 0; }
     button { padding: 8px 14px; margin: 8px 8px 0 0; border-radius: 8px; border: 1px solid #94a3b8; cursor: pointer; }
     strong { font-size: 1.1em; }
   </style>
+  <link rel="stylesheet" href="fonts.css">
 </head>
 <body>
   <h1>Payment approval</h1>
@@ -19,7 +20,37 @@
   <p id="note"></p>
   <main id="list"></main>
 
+  <section id="videoAdmin" hidden>
+    <h2>Videos</h2>
+    <form id="videoForm">
+      <p><select name="klass"><option value="1-5">Class 1–5</option><option>6</option><option>7</option><option>8</option><option>SSC</option><option>HSC</option></select>
+      <input name="title" required maxlength="150" placeholder="Title" size="32"></p>
+      <p><input name="link" required placeholder="YouTube link" size="48"></p>
+      <p><label><input type="checkbox" name="free"> Free</label> <label><input type="checkbox" name="short"> Short (always free)</label></p>
+      <button>Add video</button>
+    </form>
+    <div id="videoList"></div>
+  </section>
+
+  <section id="orderAdmin" hidden>
+    <h2>Book orders</h2>
+    <div id="orderList"></div>
+  </section>
+
+  <section id="bookAdmin" hidden>
+    <h2>PDF books</h2>
+    <form id="bookForm">
+      <p><input name="title" required maxlength="150" placeholder="Book title" size="32"> <input name="price" type="number" min="1" required placeholder="Price (Tk)"></p>
+      <p><label>Full PDF <input name="pdf" type="file" accept="application/pdf" required></label></p>
+      <p><input name="pages" required placeholder="Free pages, e.g. 1,3,5-8" size="32"></p>
+      <button>Add book</button> <span id="bookNote"></span>
+    </form>
+    <div id="bookList"></div>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="config.js"></script>
   <script>
     const cfg = window.ONGKOSIR_CONFIG;
@@ -39,6 +70,9 @@
       if (adminError || !isAdmin) { note.textContent = 'This account is not an admin.'; return; }
       const { data, error } = await db.from('payments').select('*').eq('status', 'pending').order('created_at');
       if (error) { note.textContent = 'Could not load payments.'; return; }
+      loadVideos();
+      loadBooks();
+      loadOrders();
       // Clear only now: two login events can run load() at once and would list each payment twice.
       list.textContent = '';
       note.textContent = data.length ? `${data.length} waiting` : 'No payments are waiting.';
@@ -57,6 +91,134 @@
         }
       }
     }
+
+    const videoForm = document.getElementById('videoForm');
+    async function loadVideos() {
+      const { data, error } = await db.from('videos').select('*').order('klass').order('position').order('id');
+      // Stays hidden until supabase/videos.sql has been run.
+      document.getElementById('videoAdmin').hidden = !!error;
+      if (error) return;
+      const box = document.getElementById('videoList');
+      box.textContent = '';
+      for (const v of data) {
+        const card = add(box, 'article', '');
+        add(card, 'div', `${v.klass} · ${v.title}${v.is_short ? ' · short' : v.is_free ? ' · free' : ' · paid'}`);
+        add(card, 'button', 'Delete').addEventListener('click', async () => {
+          if (!confirm(`Delete "${v.title}"?`)) return;
+          const { error: failed } = await db.from('videos').delete().eq('id', v.id);
+          if (failed) alert(failed.message);
+          loadVideos();
+        });
+      }
+    }
+
+    videoForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = (videoForm.link.value.match(/(?:youtu\.be\/|v=|shorts\/|embed\/|live\/)([A-Za-z0-9_-]{11})/) || [])[1];
+      if (!id) return alert('That is not a YouTube video link.');
+      const isShort = videoForm.short.checked;
+      const video = await db.from('videos').insert({ klass: videoForm.klass.value, title: videoForm.title.value.trim(), is_free: isShort || videoForm.free.checked, is_short: isShort }).select('id').single();
+      if (video.error) return alert(video.error.message);
+      const link = await db.from('video_links').insert({ video_id: video.data.id, youtube_id: id });
+      if (link.error) { await db.from('videos').delete().eq('id', video.data.id); return alert(link.error.message); }
+      videoForm.title.value = videoForm.link.value = '';
+      loadVideos();
+    });
+
+    // "1,3,5-8" -> zero-based page numbers that exist in the book.
+    function pageList(text, total) {
+      const out = new Set();
+      for (const part of text.split(',')) {
+        const m = part.trim().match(/^(\d+)(?:\s*-\s*(\d+))?$/);
+        if (!m) return null;
+        for (let n = +m[1]; n <= +(m[2] || m[1]); n++) { if (n < 1 || n > total) return null; out.add(n - 1); }
+      }
+      return out.size && out.size < total ? [...out] : null;
+    }
+
+    // Stays hidden until supabase/orders.sql has been run.
+    async function loadOrders() {
+      const { data, error } = await db.from('orders').select('*').in('status', ['pending', 'paid']).order('id');
+      document.getElementById('orderAdmin').hidden = !!error;
+      if (error) return;
+      const box = document.getElementById('orderList');
+      box.textContent = data.length ? '' : 'No open orders.';
+      for (const o of data) {
+        const card = add(box, 'article', '');
+        add(card, 'strong', `${o.trx_id} — ৳${o.total} — ${o.status === 'paid' ? 'paid, to send' : 'check payment'}`);
+        add(card, 'p', `${o.name}, ${o.mobile}, ${o.address} (${o.zone})`);
+        add(card, 'p', o.items.map((i) => `${i.title} × ${i.qty}`).join('; '));
+        const steps = o.status === 'paid' ? [['Mark sent', 'sent']] : [['Payment OK', 'paid'], ['Reject', 'rejected']];
+        for (const [label, status] of steps) {
+          add(card, 'button', label).addEventListener('click', async () => {
+            const { error: failed } = await db.from('orders').update({ status }).eq('id', o.id);
+            if (failed) return alert(failed.message);
+            loadOrders();
+          });
+        }
+      }
+    }
+
+    // Cover picture for the store card: page 1 as a small JPG.
+    async function makeCover(blob) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      const page = await (await pdfjsLib.getDocument({ data: await blob.arrayBuffer() }).promise).getPage(1);
+      const view = page.getViewport({ scale: 420 / page.getViewport({ scale: 1 }).width });
+      const canvas = document.createElement('canvas');
+      canvas.width = view.width;
+      canvas.height = view.height;
+      await page.render({ canvasContext: canvas.getContext('2d'), viewport: view }).promise;
+      return new Promise((done) => canvas.toBlob(done, 'image/jpeg', 0.85));
+    }
+
+    async function loadBooks() {
+      const { data, error } = await db.from('books').select('*').order('id');
+      // Stays hidden until supabase/books.sql has been run.
+      document.getElementById('bookAdmin').hidden = !!error;
+      if (error) return;
+      const box = document.getElementById('bookList');
+      box.textContent = '';
+      for (const b of data) {
+        const card = add(box, 'article', '');
+        add(card, 'div', `${b.title} · ৳${b.price}`);
+        add(card, 'button', 'Delete').addEventListener('click', async () => {
+          if (!confirm(`Delete "${b.title}"? Buyers will lose access.`)) return;
+          const { error: failed } = await db.from('books').delete().eq('id', b.id);
+          if (failed) return alert(failed.message);
+          await db.storage.from('books').remove([b.file]);
+          await db.storage.from('book-previews').remove([b.file, b.file.replace(/pdf$/, 'jpg')]);
+          loadBooks();
+        });
+      }
+    }
+
+    const bookForm = document.getElementById('bookForm');
+    bookForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const status = document.getElementById('bookNote');
+      const full = bookForm.pdf.files[0];
+      try {
+        status.textContent = 'Working…';
+        const source = await PDFLib.PDFDocument.load(await full.arrayBuffer());
+        const pages = pageList(bookForm.pages.value, source.getPageCount());
+        if (!pages) throw new Error(`Free pages must be some (not all) of pages 1-${source.getPageCount()}.`);
+        const preview = await PDFLib.PDFDocument.create();
+        (await preview.copyPages(source, pages)).forEach((p) => preview.addPage(p));
+        const file = `book-${Date.now()}.pdf`;
+        for (const [bucket, body] of [['books', full], ['book-previews', new Blob([await preview.save()], { type: 'application/pdf' })]]) {
+          const up = await db.storage.from(bucket).upload(file, body, { contentType: 'application/pdf' });
+          if (up.error) throw up.error;
+        }
+        await db.storage.from('book-previews').upload(file.replace(/pdf$/, 'jpg'), await makeCover(full), { contentType: 'image/jpeg' });
+        const row = await db.from('books').insert({ title: bookForm.title.value.trim(), price: +bookForm.price.value, file });
+        if (row.error) throw row.error;
+        bookForm.reset();
+        status.textContent = 'Added.';
+        loadBooks();
+      } catch (error) {
+        status.textContent = error.message;
+      }
+    });
 
     login.addEventListener('click', () => {
       if (!db) { note.textContent = 'Fill in config.js first.'; return; }

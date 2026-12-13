@@ -38,7 +38,7 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
     :root {
@@ -52,7 +52,7 @@
     }
 
     body {
-      font-family: 'Inter', 'Hind Siliguri', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Kalpurush', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: #f8fafc;
       color: #0f172a;
       scroll-behavior: smooth;
@@ -64,7 +64,7 @@
     }
 
     .math-font {
-      font-family: 'STIX Two Text', 'Times New Roman', serif;
+      font-family: 'Kalpurush', 'STIX Two Text', 'Times New Roman', serif;
     }
 
     .frac {
@@ -138,6 +138,7 @@
       animation: fadeSlideUp 0.25s ease-out;
     }
   </style>
+  <link rel="stylesheet" href="fonts.css">
 </head>
 <body data-theme="blue" class="antialiased selection:bg-sky-200 selection:text-slate-900">
 
@@ -174,7 +175,7 @@
 
       <!-- Right: Theme Switcher + Auth -->
       <div class="flex items-center gap-2 shrink-0">
-        <div class="inline-flex rounded-full border border-slate-200 bg-slate-100 p-0.5 text-[11px] font-semibold">
+        <div class="hidden sm:inline-flex rounded-full border border-slate-200 bg-slate-100 p-0.5 text-[11px] font-semibold">
           <button type="button" id="btnThemeBlue" class="rounded-full bg-[#041562] px-2.5 py-1 text-white shadow-sm transition">
             Blue
           </button>
@@ -183,6 +184,7 @@
           </button>
         </div>
 
+        <button id="langToggle" type="button" aria-label="Language" class="rounded-full border border-slate-300 px-2.5 py-1.5 text-xs font-bold">EN</button>
         <div id="authHeaderArea" class="flex items-center gap-2">
           <button type="button" id="btnOpenLogin" class="rounded-full bg-slate-900 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-slate-800 transition">
             লগইন
@@ -191,6 +193,8 @@
       </div>
     </div>
   </header>
+
+  <a href="store.html" class="block bg-emerald-600 px-3 py-2 text-center text-xs font-bold text-white hover:bg-emerald-700">📚 ম্যাজিক নোট: ই-বুক ও ছাপা বই →</a>
 
   <!-- Main YouTube App Shell: Left Sidebar + Right Content -->
   <div id="top" class="mx-auto flex max-w-[1600px]">
@@ -1713,5 +1717,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
   <script src="config.js"></script>
   <script src="account.js"></script>
+  <script src="i18n-index.js"></script>
+  <script src="i18n.js"></script>
 </body>
 </html>

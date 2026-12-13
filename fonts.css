@@ -1,0 +1,7 @@
+/* Kalpurush for Bangla only; Latin text and maths keep their own fonts. */
+@font-face {
+  font-family: 'Kalpurush';
+  src: url('fonts/kalpurush.ttf') format('truetype');
+  font-display: swap;
+  unicode-range: U+0964-0965, U+0980-09FF, U+200C-200D;
+}
