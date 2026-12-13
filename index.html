@@ -16,6 +16,10 @@
   <link rel="stylesheet" href="fonts.css">
   <link rel="stylesheet" href="mobile.css">
   <link rel="stylesheet" href="ui3d.css">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@800&display=swap" rel="stylesheet">
+<style>
+:is(h1,h2,h3,header a,header button,nav a,nav button,main button){font-family:'Baloo Da 2',Kalpurush,sans-serif!important;font-weight:800!important;letter-spacing:0!important}
+</style>
 </head>
 <body class="bg-slate-50 text-slate-900">
 
@@ -338,5 +342,21 @@
   <script src="orders.js"></script>
   <script src="i18n.js"></script>
   <script src="click.js"></script>
+<script>
+/* keep the top titles on one line: shrink the text until it fits */
+(function(){
+  function fit(){
+    document.querySelectorAll('.brand h1,.brand .tile-long,.brand .tile>span:not(.text-2xl),.brand .tile span.text-sm').forEach(function(el){
+      if(el.querySelector('.tile-long')){el.style.flex='1';el.style.minWidth='0';return}
+      el.style.display='block';el.style.width='100%';el.style.whiteSpace='nowrap';el.style.fontSize='';
+      var s=parseFloat(getComputedStyle(el).fontSize);
+      while(el.scrollWidth>el.clientWidth&&s>9){s-=.5;el.style.fontSize=s+'px'}
+    });
+  }
+  addEventListener('load',fit);addEventListener('resize',fit);
+  if(document.fonts){document.fonts.ready.then(fit);document.fonts.addEventListener('loadingdone',fit)}
+  fit();
+})();
+</script>
 </body>
 </html>
