@@ -1,7 +1,8 @@
 name: Update videos from YouTube
 on:
   schedule:
-    - cron: '7,22,37,52 * * * *'
+    # 6:05, 6:15 and 6:35 pm Bangladesh time (UTC+6), right after the daily upload.
+    - cron: '5,15,35 12 * * *'
   workflow_dispatch:
   # Also run when the updater itself changes.
   push:
